@@ -399,42 +399,80 @@ function openWhisperChapter(n){const t=tales.find(x=>x.id===activeBook);activeCh
 document.getElementById('search').addEventListener('input',render);document.querySelectorAll('[data-genre]').forEach(a=>a.addEventListener('click',()=>{genre=a.dataset.genre;render()}));render();renderSaved();
 </script>
 <style id="animated-owl-guide">
-@keyframes owlFlight{
-  0%{transform:translate(0,0) rotate(-5deg)}
-  18%{transform:translate(-18vw,-23vh) rotate(5deg)}
-  38%{transform:translate(-42vw,-9vh) rotate(-3deg)}
-  58%{transform:translate(-68vw,-29vh) rotate(7deg)}
-  78%{transform:translate(-42vw,-45vh) rotate(-5deg)}
-  100%{transform:translate(0,0) rotate(-5deg)}
+@keyframes owlSoar{
+  0%{transform:translate3d(0,0,0) rotate(-7deg) scale(.96)}
+  16%{transform:translate3d(-15vw,-17vh,0) rotate(8deg) scale(1.04)}
+  34%{transform:translate3d(-39vw,-4vh,0) rotate(-4deg) scale(.98)}
+  53%{transform:translate3d(-65vw,-22vh,0) rotate(10deg) scale(1.08)}
+  72%{transform:translate3d(-43vw,-40vh,0) rotate(-8deg) scale(1)}
+  88%{transform:translate3d(-17vw,-22vh,0) rotate(5deg) scale(.97)}
+  100%{transform:translate3d(0,0,0) rotate(-7deg) scale(.96)}
 }
-@keyframes whiteWingFlap{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-38deg)}}
-@keyframes owlBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
-.owl-guide{position:fixed;right:5%;bottom:8%;z-index:20;width:132px;height:132px;border:0;background:transparent;cursor:pointer;padding:0;animation:owlFlight 34s ease-in-out infinite;filter:drop-shadow(0 0 14px #e9f4ffcc)}
-.owl-guide svg{width:100%;height:100%;overflow:visible}
-.owl-wing{transform-box:fill-box;transform-origin:85% 30%;animation:whiteWingFlap .42s ease-in-out infinite alternate}
-.owl-eyes{transform-box:fill-box;transform-origin:center;animation:owlBlink 5.8s infinite}
-.owl-bubble{position:fixed;right:24px;bottom:24px;z-index:21;max-width:235px;padding:12px 16px;border:1px solid #dce9f4;border-radius:14px 14px 3px 14px;background:#172b20;color:#f4e9ce;font:16px/1.4 'IM Fell English',Georgia,serif;box-shadow:0 8px 25px #0008}
+@keyframes owlHover{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes wingBeat{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(43deg)}}
+@keyframes wingBeatLeft{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-43deg)}}
+@keyframes owlBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@keyframes owlHead{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}65%{transform:rotate(5deg)}}
+@keyframes owlGlow{0%,100%{opacity:.45;filter:blur(2px)}50%{opacity:1;filter:blur(6px)}}
+@keyframes owlSparkle{0%{opacity:0;transform:translateY(8px) scale(.4)}35%{opacity:1}100%{opacity:0;transform:translateY(-25px) scale(1.3)}}
+.owl-guide{position:fixed;right:5%;bottom:8%;z-index:20;width:154px;height:154px;border:0;background:transparent;cursor:pointer;padding:0;animation:owlSoar 31s ease-in-out infinite;filter:drop-shadow(0 0 10px #d9efff) drop-shadow(0 0 22px #9bdcff88);will-change:transform}
+.owl-guide svg{width:100%;height:100%;overflow:visible;animation:owlHover 2.4s ease-in-out infinite}
+.owl-wing-right{transform-box:fill-box;transform-origin:15% 78%;animation:wingBeat .34s ease-in-out infinite}
+.owl-wing-left{transform-box:fill-box;transform-origin:85% 78%;animation:wingBeatLeft .34s ease-in-out infinite}
+.owl-face{transform-box:fill-box;transform-origin:center;animation:owlHead 7s ease-in-out infinite}
+.owl-eyes{transform-box:fill-box;transform-origin:center;animation:owlBlink 5.6s infinite}
+.owl-aura{animation:owlGlow 3s ease-in-out infinite}
+.owl-spark{animation:owlSparkle 2.2s ease-out infinite}
+.owl-bubble{position:fixed;right:24px;bottom:24px;z-index:21;max-width:245px;padding:12px 16px;border:1px solid #dce9f4;border-radius:15px 15px 4px 15px;background:linear-gradient(145deg,#203b52,#172b20);color:#f4e9ce;font:16px/1.45 'IM Fell English',Georgia,serif;box-shadow:0 8px 28px #0009}
 .owl-bubble[hidden]{display:none}
-@media(max-width:600px){.owl-guide{width:88px;height:88px;right:3%;bottom:10%}.owl-bubble{right:12px;bottom:12px;max-width:190px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){.owl-guide,.owl-wing,.owl-eyes{animation:none!important}}
+.owl-guide:focus-visible{outline:2px solid #d9f1ff;outline-offset:5px;border-radius:50%}
+@media(max-width:600px){.owl-guide{width:104px;height:104px;right:3%;bottom:10%}.owl-bubble{right:12px;bottom:12px;max-width:195px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.owl-guide,.owl-guide svg,.owl-wing-right,.owl-wing-left,.owl-face,.owl-eyes,.owl-aura,.owl-spark{animation:none!important}}
 </style>
-<div id="owlBubble" class="owl-bubble" hidden>Hoo-hoo! I am the Moonfeather Owl, guardian of the Whispering Woods. Follow me to a story. ✨</div>
-<button class="owl-guide" type="button" aria-label="Talk to the white fantasy owl" aria-expanded="false" onclick="(function(b){b.hidden=!b.hidden;document.querySelector('.owl-guide').setAttribute('aria-expanded',String(!b.hidden))})(document.getElementById('owlBubble'))">
-<svg viewBox="0 0 140 130" role="img" aria-label="A white magical owl with silver feathers and glowing blue eyes">
+<div id="owlBubble" class="owl-bubble" hidden>Hoo-hoo! I am Moonfeather, the guardian of this enchanted library. Shall I lead you to a tale? ✨</div>
+<button class="owl-guide" type="button" aria-label="Talk to Moonfeather, the flying white fantasy owl" aria-expanded="false" onclick="(function(b){b.hidden=!b.hidden;document.querySelector('.owl-guide').setAttribute('aria-expanded',String(!b.hidden))})(document.getElementById('owlBubble'))">
+<svg viewBox="0 0 180 170" role="img" aria-label="Anime-inspired white fantasy owl with large sparkling blue eyes and flapping feathered wings">
 <defs>
- <linearGradient id="owlSnow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e5edf4"/><stop offset="1" stop-color="#9fb6ca"/></linearGradient>
- <radialGradient id="owlMoon"><stop stop-color="#fff"/><stop offset="1" stop-color="#9edcff"/></radialGradient>
+ <linearGradient id="moonfeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#eef7ff"/><stop offset="1" stop-color="#9ebbd2"/></linearGradient>
+ <linearGradient id="owlWingShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9c5dc"/></linearGradient>
+ <radialGradient id="owlIris"><stop stop-color="#dffaff"/><stop offset=".45" stop-color="#55bce9"/><stop offset="1" stop-color="#244d78"/></radialGradient>
+ <radialGradient id="owlHalo"><stop stop-color="#c8f0ff" stop-opacity=".7"/><stop offset="1" stop-color="#a4dcff" stop-opacity="0"/></radialGradient>
 </defs>
-<path d="M28 49 14 7 49 31 91 31 126 7 112 52" fill="url(#owlSnow)" stroke="#d8e8f4" stroke-width="3" stroke-linejoin="round"/>
-<ellipse cx="70" cy="75" rx="48" ry="48" fill="url(#owlSnow)" stroke="#dceaf5" stroke-width="3"/>
-<path d="M27 72Q4 78 17 111Q34 109 42 88M113 72Q136 78 123 111Q106 109 98 88" fill="#c4d5e3" stroke="#edf7ff" stroke-width="2"/>
-<ellipse cx="51" cy="66" rx="21" ry="23" fill="#fff"/><ellipse cx="89" cy="66" rx="21" ry="23" fill="#fff"/>
-<g class="owl-eyes"><circle cx="52" cy="68" r="10" fill="#28445e"/><circle cx="88" cy="68" r="10" fill="#28445e"/><circle cx="55" cy="64" r="4" fill="#fff"/><circle cx="91" cy="64" r="4" fill="#fff"/></g>
-<path d="m62 86 8 12 8-12z" fill="#e8b75e" stroke="#b88642" stroke-width="1.5"/>
-<path d="M50 108Q70 119 90 108" fill="none" stroke="#b8cbdc" stroke-width="3" stroke-linecap="round"/>
-<g class="owl-wing"><path d="M99 74Q139 72 126 107Q115 119 95 100Q105 91 99 74" fill="url(#owlSnow)" stroke="#e8f4ff" stroke-width="2"/><path d="M106 83l14 18M101 90l12 16" stroke="#a9bfd1" stroke-width="2" fill="none"/></g>
-<path d="M52 119l-7 8m43-8 7 8" stroke="#e8b75e" stroke-width="4" stroke-linecap="round"/>
-<path d="M28 36l10 10m74-10-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<ellipse class="owl-aura" cx="90" cy="91" rx="77" ry="73" fill="url(#owlHalo)"/>
+<g class="owl-spark" fill="#fff"><path d="M22 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M151 36l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+<!-- tail and feet -->
+<path d="M72 133Q59 151 48 158Q70 156 82 143M108 133q13 18 24 25-22-2-34-15" fill="#c3d8e8" stroke="#f7fcff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M75 139l-5 12m35-12 5 12" stroke="#eab85f" stroke-width="5" stroke-linecap="round"/>
+<!-- wings -->
+<g class="owl-wing-left">
+ <path d="M55 93Q17 63 9 27Q31 35 43 48Q26 14 34 8Q60 30 69 58Q66 30 79 22Q91 61 79 100Z" fill="url(#owlWingShade)" stroke="#dceefa" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M49 86Q29 56 21 39M60 88Q44 53 39 24M69 88Q60 53 57 40" fill="none" stroke="#a9c5dc" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="owl-wing-right">
+ <path d="M125 93Q163 63 171 27Q149 35 137 48Q154 14 146 8Q120 30 111 58Q114 30 101 22Q89 61 101 100Z" fill="url(#owlWingShade)" stroke="#dceefa" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M131 86Q151 56 159 39M120 88Q136 53 141 24M111 88Q120 53 123 40" fill="none" stroke="#a9c5dc" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="owl-face">
+ <!-- ear tufts -->
+ <path d="M43 66Q24 20 57 43Q90 23 123 43Q156 20 137 66" fill="url(#moonfeather)" stroke="#dceefa" stroke-width="3"/>
+ <!-- body -->
+ <ellipse cx="90" cy="96" rx="51" ry="55" fill="url(#moonfeather)" stroke="#dceefa" stroke-width="3"/>
+ <path d="M53 105Q90 83 127 105Q121 145 90 149Q59 145 53 105" fill="#fff" opacity=".82"/>
+ <!-- facial discs -->
+ <ellipse cx="67" cy="83" rx="27" ry="30" fill="#fff" stroke="#d7e9f6" stroke-width="2"/>
+ <ellipse cx="113" cy="83" rx="27" ry="30" fill="#fff" stroke="#d7e9f6" stroke-width="2"/>
+ <!-- anime eyes -->
+ <g class="owl-eyes">
+  <ellipse cx="68" cy="86" rx="14" ry="17" fill="url(#owlIris)"/><ellipse cx="112" cy="86" rx="14" ry="17" fill="url(#owlIris)"/>
+  <ellipse cx="68" cy="89" rx="6" ry="10" fill="#142d48"/><ellipse cx="112" cy="89" rx="6" ry="10" fill="#142d48"/>
+  <circle cx="73" cy="79" r="5" fill="#fff"/><circle cx="117" cy="79" r="5" fill="#fff"/>
+  <circle cx="63" cy="94" r="2.5" fill="#b8f1ff"/><circle cx="107" cy="94" r="2.5" fill="#b8f1ff"/>
+ </g>
+ <path d="M84 108Q90 101 96 108L90 119Z" fill="#efbd67" stroke="#c88e45" stroke-width="1.5"/>
+ <path d="M70 126Q90 136 110 126" fill="none" stroke="#bfd2e2" stroke-width="2.5" stroke-linecap="round"/>
+ <!-- forehead moon marking -->
+ <path d="M90 49Q77 63 90 72Q103 63 90 49Z" fill="#9bdfff" stroke="#fff" stroke-width="2"/>
+</g>
 </svg>
 </button>
 </body></html>
