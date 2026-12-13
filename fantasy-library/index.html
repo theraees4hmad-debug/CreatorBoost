@@ -397,7 +397,7 @@ body:after{
 .book-cover:before,.book-cover:after{z-index:1}
 @media(prefers-reduced-motion:reduce){.book-cover-image{transition:none}}
 </style></head><body>
-<header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
+<header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a><a href="#support">Support</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
 <main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Crack the little treehouse door open or closed" aria-expanded="false" onclick="toggleDoorCrack()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><div class="owl-nook" aria-label="Moonfeather’s empty owl house"><span class="nook-glow"></span></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div><div class="forest-magic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
 <section class="searchbar"><div><p class="eyebrow">THE FOREST CATALOGUE</p><h2>Find a story among the branches</h2></div><input id="search" placeholder="Search titles, worlds, or authors…" aria-label="Search stories"></section>
 <section id="stories" class="section"><div class="head"><div><p class="eyebrow">GATHERED BY THE FOREST KEEPERS</p><h2>Stories from the treehouse</h2></div><span class="tag">BOOKS FROM THE WHISPERING WOODS</span></div><div class="cards" id="catalog"></div></section>
@@ -406,6 +406,19 @@ body:after{
 <section id="authors" class="section"><p class="eyebrow">THE KEEPERS OF WORLDS</p><h2>Authors & scribes</h2><div class="authorbox"><h3 style="font:22px Cinzel">Have a world to share?</h3><p>We're preparing a home for independent writers. Send a message to register interest in submitting an original fantasy story.</p><a class="btn" href="mailto:hello@fantasylibrary.example?subject=Story%20submission%20interest">Contact the archivist →</a></div></section>
 <section id="bookmarks" class="section"><p class="eyebrow">YOUR LITTLE READING NOOK</p><h2>Saved stories</h2><div id="saved" class="cards" style="margin-top:25px"></div></section>
 <section id="reading" class="section hidden"><div class="reader" id="reader"></div></section>
+<section id="support" class="section earn-section">
+<p class="eyebrow">✧ KEEP THE LANTERNS LIT ✧</p>
+<h2>Help the library grow.</h2>
+<p class="lead">The stories will always have a place on these shelves. If you enjoy wandering here, you can explore future ways to support the library.</p>
+<div class="earn-grid">
+<article class="earn-card"><span class="earn-icon">✦</span><p class="eyebrow">THE READING ROOM</p><h3>Premium membership</h3><p>Future members-only tales, early chapter access, and seasonal illustrated collections.</p><span class="earn-tag">COMING SOON · FREE STORIES REMAIN</span></article>
+<article class="earn-card"><span class="earn-icon">📖</span><p class="eyebrow">COLLECTOR'S SHELF</p><h3>Illustrated e-books</h3><p>Planned downloadable story collections, beautifully formatted for reading on phone, tablet, or computer.</p><span class="earn-tag">COLLECTIONS IN PREPARATION</span></article>
+<article class="earn-card"><span class="earn-icon">♡</span><p class="eyebrow">A KINDNESS TO THE ARCHIVE</p><h3>Support the library</h3><p>Optional reader contributions can help fund new stories, artwork, and website upkeep.</p><span class="earn-tag">SUPPORT LINK TO BE ADDED</span></article>
+<article class="earn-card"><span class="earn-icon">❧</span><p class="eyebrow">THE BOOKSELLER'S CORNER</p><h3>Book recommendations</h3><p>A future shelf of books and reading tools. Some links may earn the library a small commission, at no extra cost to you.</p><span class="earn-tag">AFFILIATE LINKS · CLEARLY DISCLOSED</span></article>
+</div>
+<div class="ad-shelf"><p class="eyebrow">A SMALL NOTICEBOARD</p><h3>Future sponsor space</h3><p>Clearly labelled advertisements may appear here once an approved ad network is connected. No ads are active right now.</p><span class="earn-tag">ADVERTISEMENT SPACE · NOT ACTIVE</span></div>
+<p class="earn-note">Reader-first promise: the story catalogue stays accessible, sponsored links will be labelled, and no payment is collected on this page. Any future memberships, purchases, donations, or advertising accounts will be enabled only after the required adult/guardian and provider setup is complete.</p>
+</section>
 <section id="about" class="section"><p class="eyebrow">A NOTE FROM THE ARCHIVIST</p><h2>Welcome, wanderer.</h2><p class="lead">Whispering Woods Library is a quiet sanctuary hidden inside an ancient tree, where curious readers can wander through imagined worlds and discover original fantasy fiction.</p></section>
 </main><footer><span>✦ WHISPERING WOODS LIBRARY</span><span>A little treehouse. Infinite worlds.</span><a href="mailto:hello@fantasylibrary.example">Contact</a><small>© 2026 · A little library hidden in the woods</small></footer>
 <script>
@@ -1235,4 +1248,18 @@ window.toggleSecretDoor=toggleDoorCrack;
 }
 </style>
 
+<style>
+.earn-section{border-top:1px solid #71845a;background:linear-gradient(180deg,#172f23,#1c3828)}
+.earn-section>h2{font-family:'IM Fell English',serif;font-size:clamp(32px,5vw,48px);color:#e5ce91;margin:8px 0 12px}
+.earn-section>.lead{max-width:760px}
+.earn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0}
+.earn-card{padding:25px;border:1px solid #71845a;border-radius:18px;background:linear-gradient(145deg,#294a34,#1b3326);box-shadow:0 12px 30px #07150a55}
+.earn-icon{font-size:28px;color:#e4c77e}
+.earn-card h3,.ad-shelf h3{font-family:'IM Fell English',serif;font-size:25px;color:#f0dfb0;margin:7px 0 10px}
+.earn-card p:not(.eyebrow),.ad-shelf p:not(.eyebrow){color:#d0d8bd;line-height:1.7}
+.earn-tag{display:inline-block;margin-top:12px;padding:7px 10px;border:1px solid #9c8756;border-radius:999px;color:#e4cd91;font-size:11px;letter-spacing:.08em}
+.ad-shelf{padding:25px;border:1px dashed #a58c58;border-radius:16px;background:#10271d99}
+.earn-note{max-width:850px;margin:24px 0 0;color:#c6d0b6;font-size:13px;line-height:1.7}
+@media(max-width:620px){.earn-grid{grid-template-columns:1fr}.earn-card{padding:21px}.earn-section{padding-left:6%;padding-right:6%}}
+</style>
 </body></html>
