@@ -1064,4 +1064,28 @@ function sendMoonfeatherChat(event){
 }
 </style>
 
+
+<style id="moonfeather-bubble-mobile-final-fix">
+/* Reserve a clear vertical lane above the stacked audio controls. */
+#owlBubble{
+ position:fixed!important;
+ left:auto!important;
+ right:16px!important;
+ bottom:190px!important;
+ z-index:2147483000!important;
+ width:max-content;
+ max-width:min(270px,calc(100vw - 32px))!important;
+ box-sizing:border-box;
+}
+#owlBubble[hidden]{display:none!important}
+@media(max-width:600px){
+ #owlBubble{
+  right:12px!important;
+  bottom:190px!important;
+  max-width:min(220px,calc(100vw - 24px))!important;
+  font-size:14px!important;
+ }
+}
+</style>
+
 </body></html>
