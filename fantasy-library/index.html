@@ -467,7 +467,18 @@ body:after{
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('js',new Date());gtag('config','G-PFQN133E1S');
-function wwlTrack(name,params){if(typeof gtag==='function')gtag('event',name,params||{});}
+const WWL_SUPABASE_URL='https://yubjmudsbbgskeqqejob.supabase.co';
+const WWL_SUPABASE_KEY='sb_publishable_Bb3ky6zyibP7LS2dXVZNnA_UYNWezlr';
+function wwlSessionKey(){try{let k=sessionStorage.getItem('wwl_analytics_session');if(!k){k=(crypto&&crypto.randomUUID)?crypto.randomUUID():('wwl-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));sessionStorage.setItem('wwl_analytics_session',k)}return k}catch(e){return 'wwl-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}}
+function wwlTrack(name,params){
+  const p=params||{};
+  if(typeof gtag==='function')gtag('event',name,p);
+  const type=name==='book_open'?'book_open':name==='chapter_read'?'chapter_read':name==='page_view'?'page_view':null;
+  if(!type)return;
+  const payload={event_type:type,session_key:wwlSessionKey(),page_path:location.pathname,referrer_host:(()=>{try{return document.referrer?new URL(document.referrer).hostname:null}catch(e){return null}})(),story_slug:p.book_id?String(p.book_id).slice(0,140):null,chapter_number:Number(p.chapter_number||p.page_number)||null};
+  fetch(WWL_SUPABASE_URL+'/rest/v1/ww_library_events',{method:'POST',headers:{apikey:WWL_SUPABASE_KEY,Authorization:'Bearer '+WWL_SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
+}
+wwlTrack('page_view');
 </script>
 </head><body>
 <header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a><a href="#support">Support</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
