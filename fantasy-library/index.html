@@ -331,9 +331,15 @@ body:after{
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 </style>
+
+<style id="tree-door-crack-only">
+.tree-door:before{transition:transform .85s cubic-bezier(.2,.8,.2,1),filter .5s}
+.tree-door.is-open:before{transform:rotateY(-24deg);filter:brightness(1.25)}
+.tree-door.is-open{filter:drop-shadow(0 0 18px #f2d58d)}
+</style>
 </head><body>
 <header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
-<main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Open the mysterious treehouse door" aria-controls="secretDoorPanel" aria-expanded="false" onclick="toggleSecretDoor()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><div class="owl-nook" aria-label="Moonfeather’s empty owl house"><span class="nook-glow"></span></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div><div class="forest-magic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Crack the little treehouse door open or closed" aria-expanded="false" onclick="toggleDoorCrack()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><div class="owl-nook" aria-label="Moonfeather’s empty owl house"><span class="nook-glow"></span></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div><div class="forest-magic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
 <section class="searchbar"><div><p class="eyebrow">THE FOREST CATALOGUE</p><h2>Find a story among the branches</h2></div><input id="search" placeholder="Search titles, worlds, or authors…" aria-label="Search stories"></section>
 <section id="stories" class="section"><div class="head"><div><p class="eyebrow">GATHERED BY THE FOREST KEEPERS</p><h2>Stories from the treehouse</h2></div><span class="tag">BOOKS FROM THE WHISPERING WOODS</span></div><div class="cards" id="catalog"></div></section>
 <section class="quote"><p>“There are libraries that hold books, and libraries that hold <em>entire universes.</em>”</p><small class="eyebrow">— A NOTE FOUND IN THE EASTERN WING</small></section>
@@ -502,28 +508,7 @@ document.getElementById('search').addEventListener('input',render);document.quer
 @media(max-width:460px){.owl-nook{right:calc(50% - 108px);top:40%;width:47px;height:56px}.nook-owl{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.nook-owl,.owl-nook{animation:none!important}.tree-door:before{transition:none}}
 </style>
-<div id="secretDoorPanel" class="secret-door-panel" role="dialog" aria-modal="true" aria-labelledby="secretDoorTitle" onclick="if(event.target===this)toggleSecretDoor(false)">
- <div class="secret-door-card archive-card">
-  <section id="moonlitPuzzle">
-   <div class="lock-mark">🔐</div><p class="eyebrow">A RIDDLE GUARDS THE WAY</p>
-   <h2 id="secretDoorTitle">The Moonlit Archive</h2>
-   <p class="archive-intro">An ancient silver lock glimmers on the little door. A whisper curls through the keyhole:</p>
-   <blockquote class="archive-riddle">“I have pages, but I am not a tree. I hold many worlds, but have no doors. What am I?”</blockquote>
-   <label class="archive-label" for="archiveAnswer">Your answer</label>
-   <input id="archiveAnswer" class="archive-answer" type="text" autocomplete="off" placeholder="Type the answer..." onkeydown="if(event.key==='Enter')solveMoonlitPuzzle()">
-   <p id="archiveHint" class="archive-hint" aria-live="polite">A little hint: you can find me on a library shelf.</p>
-   <button class="btn archive-unlock" type="button" onclick="solveMoonlitPuzzle()">Unlock the silver lock ✨</button>
-  </section>
-  <section id="moonlitRoom" hidden>
-   <div class="lock-mark">🌙</div><p class="eyebrow">THE DOOR HAS OPENED</p>
-   <h2>The Moonlit Archive</h2>
-   <div class="archive-room-art" aria-hidden="true"><span>🕯️</span><span>📚</span><span>✨</span><span>📖</span><span>🌙</span></div>
-   <p class="archive-intro">Moonlight spills across the ancient shelves. Dusty stars drift between the books.</p>
-   <div class="owl-dialogue" aria-live="polite"><span class="dialogue-name">🦉 Moonfeather says</span><p id="moonfeatherWords">Hello! I’m Moonfeather, keeper of this hidden archive.</p><button class="btn speak-again" type="button" onclick="speakMoonfeather()">🔊 Hear Moonfeather again</button></div>
-   <button class="btn" type="button" onclick="toggleSecretDoor(false)">Return to the library</button>
-  </section>
- </div>
-</div>
+
 <script>
 function toggleSecretDoor(force){
  const door=document.querySelector('.tree-door'),panel=document.getElementById('secretDoorPanel');
@@ -979,4 +964,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(fal
 <style id="whispering-story-game-styles">
 </style>
 
+
+<script id="tree-door-crack-controller">
+function toggleDoorCrack(force){
+ const door=document.querySelector(".tree-door");
+ if(!door)return;
+ const open=typeof force==="boolean"?force:!door.classList.contains("is-open");
+ door.classList.toggle("is-open",open);
+ door.setAttribute("aria-expanded",String(open));
+ if(window.forestSfx){const sound=open?window.forestSfx.doorOpen:window.forestSfx.doorClose;if(typeof sound==="function")sound();}
+ return open;
+}
+window.toggleSecretDoor=toggleDoorCrack;
+</script>
 </body></html>
