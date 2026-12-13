@@ -30,7 +30,154 @@ body{background:radial-gradient(ellipse at 50% 0,#345b3c,#183326 55%,#10251b);co
 .cta,.btn{background:linear-gradient(135deg,#e0c782,#b18b4e);border-color:#e0c782;color:#203326}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:48px 7% 20px}.tree-scene{height:350px}.trunk{height:270px;width:195px}.tree-door{height:170px;width:130px}.tree-canopy{height:285px}}
 @media(max-width:460px){.tree-scene{height:310px}.trunk{height:245px;width:175px}.tree-door{height:150px;width:118px}.tree-canopy{height:245px}.window{top:80px}}
-</style></head><body>
+</style>
+<style id="enchanted-fantasy-overhaul">
+@import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{
+ --ink:#f4e9ce;--muted:#c9c09e;--gold:#d9b76e;--line:#8a7045;
+ --forest:#152b20;--deep:#09170f;--parchment:#e9d8b2;--wood:#5b3924;
+ --magic:#a6c58b;--glow:#f5d98b;
+}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{
+ background:
+ radial-gradient(ellipse at 50% -10%,#496746 0%,transparent 42%),
+ radial-gradient(ellipse at 10% 35%,#203e2c 0%,transparent 36%),
+ radial-gradient(ellipse at 90% 70%,#293e29 0%,transparent 35%),
+ linear-gradient(160deg,#0c1d14,#172d20 48%,#0b1b13);
+ color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:21px;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+ background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),
+ radial-gradient(2px 2px at 72% 26%,#f2d995 99%,transparent),
+ radial-gradient(1px 1px at 45% 74%,#fff 99%,transparent),
+ radial-gradient(1px 1px at 88% 82%,#f2d995 99%,transparent);
+ background-size:240px 220px,310px 280px,190px 250px,270px 230px;
+}
+body>*{position:relative}
+h1,h2,h3,.brand,.eyebrow,.tag,.cta,.btn,nav a,.collections b{
+ font-family:'Uncial Antiqua',serif;letter-spacing:.035em;
+}
+p,li,.lead,.chapter,.card p,.link,.collections small{font-family:'IM Fell English','Cormorant Garamond',serif}
+.top{
+ background:linear-gradient(180deg,#101f17f5,#1b3325f2);
+ border-bottom:1px solid #b99a5c;box-shadow:0 8px 28px #050d09aa;
+}
+.brand{font-size:13px;text-shadow:0 0 12px #e5c47766}
+.brand i{color:#f2d58d;text-shadow:0 0 16px #f2d58d}
+nav a{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+nav a:hover{color:#ffe6a6;text-shadow:0 0 12px #f2d58d}
+.hero{
+ position:relative;overflow:hidden;
+ background:linear-gradient(90deg,#10251cf5 0%,#142d20dc 50%,#142d2080 100%),
+ radial-gradient(ellipse at 80% 40%,#718c53,#203d2a 60%,#10251c);
+ border-bottom:1px solid #927747;
+}
+.hero:after{
+ content:"✧  ·  ✦  ·  ✧";position:absolute;right:5%;top:8%;color:#f0d18a;
+ font:18px 'Uncial Antiqua';letter-spacing:14px;opacity:.7;text-shadow:0 0 16px #e7ca80;
+}
+.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.35;text-shadow:0 4px 18px #050d09}
+.hero h1 em{font-family:'IM Fell English',serif;font-style:italic;color:#f0d28d}
+.lead{font-size:25px;line-height:1.55;color:#e0d4b5}
+.eyebrow{font-size:10px;letter-spacing:.16em;color:#e1c27c;text-shadow:0 0 12px #d5b36b55}
+.cta,.btn{
+ border:1px solid #f1d28b;border-radius:3px;
+ background:linear-gradient(135deg,#f0d99e,#b58a4d 55%,#78522e);
+ color:#21190f;box-shadow:inset 0 1px #fff2c5,0 5px 18px #050d0966;
+ text-shadow:0 1px #fff4d5;font-size:11px;padding:13px 19px;
+ transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 0 22px #f0d28b88}
+.searchbar{
+ background:linear-gradient(90deg,#1b3425,#29442d,#1b3425);
+ border-block:1px solid #8a7045;box-shadow:inset 0 1px #ffffff12;
+}
+.searchbar h2,.section h2,.reader h2{
+ font-family:'Uncial Antiqua',serif;color:#f0d99e;
+ text-shadow:0 2px 12px #d5b36b33;line-height:1.5;
+}
+.searchbar input,.filters input,.filters select{
+ border:1px solid #a78a55;background:#0d2017;color:#f3e6c8;
+ font:18px 'IM Fell English',serif;box-shadow:inset 0 2px 8px #0008;
+}
+.searchbar input:focus,.filters input:focus,.filters select:focus{outline:1px solid #f1d28b;box-shadow:0 0 15px #d5b36b55}
+.section{background:transparent}
+.head{border-bottom:1px solid #8a704566;padding-bottom:18px}
+.cards{gap:26px}
+.card{
+ position:relative;overflow:hidden;border:1px solid #a58a58;
+ border-radius:4px;padding:16px;
+ background:linear-gradient(145deg,#304b34,#172c20 75%);
+ box-shadow:0 12px 28px #030b0677,inset 0 0 0 3px #d5b36b12;
+ transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:before{content:"✧";position:absolute;right:13px;top:7px;color:#e2c783;opacity:.75;font-size:18px;z-index:1}
+.card:hover{transform:translateY(-6px);border-color:#f0d28b;box-shadow:0 18px 35px #030b0699,0 0 22px #d5b36b33}
+.cover{
+ position:relative;overflow:hidden;border:5px double #d5b36b;
+ outline:1px solid #604629;outline-offset:3px;
+ box-shadow:inset 0 0 38px #080e09aa,0 8px 18px #050d0977;
+ font-family:'Uncial Antiqua',serif;text-shadow:0 2px 8px #090d08;
+}
+.cover:after{content:"✦  ❧  ✦";position:absolute;bottom:12px;left:0;right:0;color:#f3d895;font:13px 'Uncial Antiqua';letter-spacing:8px;opacity:.85}
+.one{background:radial-gradient(circle at 50% 25%,#829b62,#31543a 48%,#11251b 100%)}
+.two{background:radial-gradient(circle at 50% 25%,#a16c50,#5c3c31 48%,#211b19 100%)}
+.three{background:radial-gradient(circle at 50% 25%,#c09a58,#67502d 48%,#202b1c 100%)}
+.card h3{font:17px/1.5 'Uncial Antiqua',serif;color:#f0d99e}
+.card p{font-size:19px;line-height:1.5;color:#d7ccb0}
+.card button{font:italic 18px 'IM Fell English',serif;color:#f0d28b}
+.card button:hover{color:#fff0bd;text-shadow:0 0 12px #f2d58d}
+.tag{font-size:9px;letter-spacing:.13em;color:#e4c77d}
+.quote{
+ background:radial-gradient(ellipse at center,#38563a,#1a3022);
+ border-block:1px solid #a78a55;box-shadow:inset 0 0 55px #08140c88;
+}
+.quote p{font:italic 28px/1.55 'IM Fell English',serif;color:#f3e3c1}
+.collections a{
+ position:relative;border:1px solid #a78a55;border-radius:3px;
+ background:linear-gradient(145deg,#2d4b34,#172c20);
+ box-shadow:inset 0 0 18px #d5b36b0b,0 8px 18px #050d0955;
+ font:27px 'Uncial Antiqua',serif;transition:.2s;
+}
+.collections a:hover{transform:translateY(-3px);border-color:#f0d28b;box-shadow:0 0 20px #d5b36b33}
+.collections b{font-size:12px;line-height:1.8}
+.collections small{font-size:17px}
+.reader{
+ padding:clamp(20px,5vw,48px);border:1px solid #a78a55;
+ background:linear-gradient(145deg,#203b29f5,#14271cf7);
+ box-shadow:0 15px 45px #030a06aa,inset 0 0 0 5px #d5b36b0c;
+}
+.reader h2{font-size:clamp(25px,4vw,38px)}
+.reader h3{font-family:'Uncial Antiqua',serif;line-height:1.6}
+.chapter{
+ color:#f0e4ca;font:21px/1.95 'IM Fell English',serif;
+ max-width:68ch;margin:24px auto;
+}
+.chapter p:first-child:first-letter{font:68px 'Uncial Antiqua',serif;color:#e1c27c}
+.reader button{font-family:'Uncial Antiqua',serif}
+.reader button:disabled{opacity:.35;cursor:not-allowed}
+.reader button:not(:disabled):hover{filter:brightness(1.15)}
+.reader [style*="display:flex"] button,.reader button[onclick*="openWhisperChapter"],.reader button[onclick*="showBookChapters"]{border-radius:3px}
+.chapter-row{font-family:'IM Fell English',serif!important;font-size:20px!important;border-radius:3px!important;transition:.18s}
+.chapter-row:hover{background:#38573a!important;border-color:#e0c782!important;transform:translateX(3px)}
+.authorbox,.quote{border-color:#a78a55}
+.authorbox{background:linear-gradient(145deg,#2c4933,#182d20)}
+footer{background:linear-gradient(90deg,#0c1b13,#1a3021,#0c1b13);border-top:1px solid #a78a55;font-family:'IM Fell English',serif}
+footer span:first-child{font-family:'Uncial Antiqua',serif;color:#e0c782}
+::selection{background:#d5b36b;color:#14251a}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #f2d58d;outline-offset:3px}
+@media(max-width:800px){
+ .hero:after{font-size:13px;right:2%;letter-spacing:7px}
+ .hero h1{font-size:clamp(36px,9vw,52px)}
+ .lead{font-size:22px}
+ .reader{padding:20px 16px}
+ .chapter{font-size:20px;line-height:1.8}
+ .chapter-row{font-size:18px!important}
+}
+</style>
+</head><body>
 <header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
 <main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><div class="tree-door"></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div></div></section>
 <section class="searchbar"><div><p class="eyebrow">THE FOREST CATALOGUE</p><h2>Find a story among the branches</h2></div><input id="search" placeholder="Search titles, worlds, or authors…" aria-label="Search stories"></section>
