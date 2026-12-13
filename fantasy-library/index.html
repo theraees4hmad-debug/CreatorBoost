@@ -1363,4 +1363,87 @@ window.toggleSecretDoor=toggleDoorCrack;
 .wallet-disclaimer{margin:10px 0 0!important;color:#bfc9b2!important;font-size:11px!important;line-height:1.55!important}
 
 .wallet-method{font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}.wallet-method:hover{transform:translateY(-2px);border-color:#e3c47e}.wallet-method[aria-pressed="true"]{border:2px solid #e3c47e;background:#405d3c;box-shadow:0 0 0 2px #e3c47e33}.wallet-selection{min-height:34px;margin:10px 0 0!important;color:#e8d7a9!important;font-size:12px!important;line-height:1.45!important}
-</style></body></html>
+</style>
+<style id="cinematic-motion-upgrade">
+/* Cinematic motion layer — decorative, lightweight, and mobile-aware. */
+:root{--cinematic-glow:#f5d98b}
+.cinema-atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
+.cinema-aurora{position:absolute;inset:-25%;opacity:.19;filter:blur(55px);background:conic-gradient(from 130deg at 50% 50%,transparent 0 18%,#7ca56a55 25%,transparent 36%,#d8b56a33 48%,transparent 62%,#6e9d8255 75%,transparent 88%);animation:auroraDrift 32s ease-in-out infinite alternate}
+.cinema-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#020a06a8 100%);opacity:.48}
+.cinema-firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 3px #f4d78a99,0 0 22px 6px #c9e4a344;opacity:0;animation:fireflyFloat var(--dur,12s) ease-in-out var(--delay,0s) infinite}
+.hero .tree-scene{transform-style:preserve-3d;perspective:900px}
+.tree-scene .tree-canopy{animation:canopyBreath 8s ease-in-out infinite;transform-origin:50% 85%}
+.tree-scene .trunk{transform-origin:50% 100%;animation:treePresence 9s ease-in-out infinite}
+.tree-scene .tree-door{transition:filter .7s,transform .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 0 #f3d58b00)}
+.tree-scene .tree-door:hover{filter:drop-shadow(0 0 18px #f3d58b88);transform:translateY(-2px)}
+.tree-scene .lantern{animation:lanternPulse 3.2s ease-in-out infinite}
+.tree-scene .birds{animation:birdsGlide 9s ease-in-out infinite alternate}
+.hero .hero-copy,.hero>div:first-child{animation:heroArrive 1.15s cubic-bezier(.2,.75,.2,1) both}
+.hero .tree-scene{animation:sceneArrive 1.5s cubic-bezier(.2,.75,.2,1) both}
+.card,.collections a,.earn-card{will-change:transform;transform:translateZ(0)}
+.card{animation:cardReveal .75s cubic-bezier(.2,.7,.2,1) both}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+.card:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 24px 48px #020a08a8,0 0 26px #d9b76e33}
+.cover{transition:filter .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .cover{filter:saturate(1.2) brightness(1.1);transform:scale(1.018)}
+.cta,.btn{position:relative;overflow:hidden;isolation:isolate}
+.cta:after,.btn:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:32%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff9d688,transparent);transition:left .7s;z-index:-1}
+.cta:hover:after,.btn:hover:after{left:125%}
+.section .head{animation:headingGlow 6s ease-in-out infinite}
+#moonlitRoom{backdrop-filter:blur(7px)}
+@keyframes auroraDrift{from{transform:rotate(-9deg) scale(.94) translate3d(-1%,0,0)}to{transform:rotate(12deg) scale(1.08) translate3d(2%,1%,0)}}
+@keyframes fireflyFloat{0%{opacity:0;transform:translate3d(0,20px,0) scale(.55)}18%{opacity:.85}52%{opacity:.45;transform:translate3d(var(--dx,24px),-55px,0) scale(1.25)}82%{opacity:.75}100%{opacity:0;transform:translate3d(calc(var(--dx,24px)*-.7),-115px,0) scale(.5)}}
+@keyframes canopyBreath{0%,100%{transform:scale(1) rotate(-.4deg)}50%{transform:scale(1.025) rotate(.5deg)}}
+@keyframes treePresence{0%,100%{filter:brightness(1)}50%{filter:brightness(1.08)}}
+@keyframes lanternPulse{0%,100%{box-shadow:0 0 18px #ffce6866;filter:brightness(.95)}50%{box-shadow:0 0 34px 8px #ffce68aa;filter:brightness(1.2)}}
+@keyframes birdsGlide{from{transform:translate3d(-5px,0,0)}to{transform:translate3d(12px,-9px,0)}}
+@keyframes heroArrive{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes sceneArrive{from{opacity:0;transform:translate3d(0,25px,0) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes cardReveal{from{opacity:0;transform:translate3d(0,22px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes headingGlow{0%,100%{text-shadow:0 2px 12px #d5b36b22}50%{text-shadow:0 2px 22px #f0d28b66}}
+@media(max-width:700px){.cinema-aurora{opacity:.12;filter:blur(38px)}.cinema-firefly{width:3px;height:3px}.card:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.cinema-aurora,.cinema-firefly,.tree-scene .tree-canopy,.tree-scene .trunk,.tree-scene .lantern,.tree-scene .birds,.hero .hero-copy,.hero>div:first-child,.hero .tree-scene,.card,.section .head{animation:none!important}.card,.cover,.tree-scene .tree-door,.cta,.btn{transition:none!important}.cinema-atmosphere{display:none}}
+</style>
+<script id="cinematic-motion-controller">
+(()=> {
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const atmosphere=document.createElement('div');
+ atmosphere.className='cinema-atmosphere';
+ atmosphere.setAttribute('aria-hidden','true');
+ atmosphere.innerHTML='<div class="cinema-aurora"></div><div class="cinema-vignette"></div>';
+ document.body.appendChild(atmosphere);
+ for(let i=0;i<22;i++){
+  const dot=document.createElement('i');dot.className='cinema-firefly';
+  dot.style.left=(4+Math.random()*92)+'%';
+  dot.style.top=(12+Math.random()*82)+'%';
+  dot.style.setProperty('--dur',(9+Math.random()*11)+'s');
+  dot.style.setProperty('--delay',(-Math.random()*18)+'s');
+  dot.style.setProperty('--dx',(-35+Math.random()*70)+'px');
+  atmosphere.appendChild(dot);
+ }
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('cinema-visible');observer.unobserve(entry.target)}
+   });
+  },{threshold:.08});
+  document.querySelectorAll('.card,.collections a,.earn-card').forEach(el=>observer.observe(el));
+ }
+ const scene=document.querySelector('.tree-scene');
+ if(scene&&window.matchMedia('(pointer:fine)').matches){
+  let frame=0;
+  scene.addEventListener('pointermove',event=>{
+   if(frame)return;
+   frame=requestAnimationFrame(()=>{
+    frame=0;
+    const r=scene.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;
+    scene.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*3)+'deg)';
+   });
+  },{passive:true});
+  scene.addEventListener('pointerleave',()=>{scene.style.transform=''}, {passive:true});
+ }
+})();
+</script>
+
+</body></html>
