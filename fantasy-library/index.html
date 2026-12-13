@@ -333,7 +333,7 @@ body:after{
 </style>
 </head><body>
 <header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
-<main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Open the mysterious treehouse door" aria-controls="secretDoorPanel" aria-expanded="false" onclick="toggleSecretDoor()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><button class="owl-nook" type="button" aria-label="Moonfeather’s little owl house" onclick="showOwlNook()"><span class="nook-owl">🦉</span><span class="nook-glow"></span></button><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div></div></section>
+<main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Open the mysterious treehouse door" aria-controls="secretDoorPanel" aria-expanded="false" onclick="toggleSecretDoor()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><div class="owl-nook" aria-label="Moonfeather’s empty owl house"><span class="nook-glow"></span></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div></div></section>
 <section class="searchbar"><div><p class="eyebrow">THE FOREST CATALOGUE</p><h2>Find a story among the branches</h2></div><input id="search" placeholder="Search titles, worlds, or authors…" aria-label="Search stories"></section>
 <section id="stories" class="section"><div class="head"><div><p class="eyebrow">GATHERED BY THE FOREST KEEPERS</p><h2>Stories from the treehouse</h2></div><span class="tag">BOOKS FROM THE WHISPERING WOODS</span></div><div class="cards" id="catalog"></div></section>
 <section class="quote"><p>“There are libraries that hold books, and libraries that hold <em>entire universes.</em>”</p><small class="eyebrow">— A NOTE FOUND IN THE EASTERN WING</small></section>
@@ -430,7 +430,7 @@ document.getElementById('search').addEventListener('input',render);document.quer
 @media(prefers-reduced-motion:reduce){.owl-guide,.owl-guide svg,.owl-wing-right,.owl-wing-left,.owl-face,.owl-eyes,.owl-aura,.owl-spark{animation:none!important}}
 </style>
 <div id="owlBubble" class="owl-bubble" hidden>Hoo-hoo! I am Moonfeather, the guardian of this enchanted library. Shall I lead you to a tale? ✨</div>
-<button class="owl-guide" type="button" aria-label="Talk to Moonfeather, the flying white fantasy owl" aria-expanded="false" onclick="(function(b){b.hidden=!b.hidden;document.querySelector('.owl-guide').setAttribute('aria-expanded',String(!b.hidden))})(document.getElementById('owlBubble'))">
+<button class="owl-guide" type="button" aria-label="Send Moonfeather flying to her treehouse home" aria-expanded="false" onclick="sendMoonfeatherHome()">
 <svg viewBox="0 0 180 170" role="img" aria-label="Anime-inspired white fantasy owl with large sparkling blue eyes and flapping feathered wings">
 <defs>
  <linearGradient id="moonfeather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#eef7ff"/><stop offset="1" stop-color="#9ebbd2"/></linearGradient>
@@ -513,12 +513,54 @@ function toggleSecretDoor(force){
  door.setAttribute('aria-expanded',String(open));
  document.body.style.overflow=open?'hidden':'';
 }
-function showOwlNook(){
+let moonfeatherJourney=false;
+async function sendMoonfeatherHome(){
+ if(moonfeatherJourney)return;
+ const owl=document.querySelector('.owl-guide'),scene=document.querySelector('.tree-scene'),home=document.querySelector('.owl-nook');
+ if(!owl||!scene||!home)return;
+ moonfeatherJourney=true;
  const bubble=document.getElementById('owlBubble');
- bubble.textContent='Hoo! This is my little tree hollow. The Moonlit Archive behind that door is still locked… ✨';
+ bubble.textContent='Back to my little hollow for a moment! Hoo-hoo! ✨';
  bubble.hidden=false;
- document.querySelector('.owl-guide')?.setAttribute('aria-expanded','true');
+ scene.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+ await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?50:750));
+ const start=owl.getBoundingClientRect(),target=home.getBoundingClientRect();
+ const dx=target.left+target.width/2-(start.left+start.width/2);
+ const dy=target.top+target.height/2-(start.top+start.height/2);
+ owl.classList.add('owl-on-journey');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const flightTime=reduced?250:1850,returnTime=reduced?250:1550;
+ const flight=owl.animate([
+  {transform:'translate(0px,0px) rotate(0deg) scale(1)'},
+  {transform:`translate(${dx*.48}px,${dy*.42}px) rotate(16deg) scale(.82)`},
+  {transform:`translate(${dx}px,${dy}px) rotate(360deg) scale(.58)`}
+ ],{duration:flightTime,easing:'cubic-bezier(.22,.75,.25,1)',fill:'forwards'});
+ await flight.finished;
+ owl.classList.add('owl-perched');
+ bubble.textContent='Home sweet home… I will be back in the air soon. ✨';
+ await new Promise(resolve=>setTimeout(resolve,reduced?500:4800));
+ owl.classList.remove('owl-perched');
+ const returnFlight=owl.animate([
+  {transform:`translate(${dx}px,${dy}px) rotate(360deg) scale(.58)`},
+  {transform:`translate(${dx*.55}px,${dy*.5}px) rotate(185deg) scale(.82)`},
+  {transform:'translate(0px,0px) rotate(0deg) scale(1)'}
+ ],{duration:returnTime,easing:'cubic-bezier(.3,.05,.65,1)',fill:'forwards'});
+ await returnFlight.finished;
+ flight.cancel();returnFlight.cancel();
+ owl.classList.remove('owl-on-journey');
+ bubble.textContent='I am back! Let us explore the library. Hoo-hoo! ✨';
+ setTimeout(()=>{if(!moonfeatherJourney)bubble.hidden=true},2600);
+ moonfeatherJourney=false;
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(false)});
 </script>
+<style id="moonfeather-home-flight">
+.owl-nook{pointer-events:none;cursor:default;animation:none!important}
+.nook-glow{opacity:.65}
+.owl-guide.owl-on-journey{animation:none!important;z-index:30}
+.owl-guide.owl-on-journey svg{animation:none!important}
+.owl-guide.owl-perched svg{animation:none!important}
+.owl-guide.owl-perched .owl-wing-left,.owl-guide.owl-perched .owl-wing-right{animation-duration:1.35s}
+@media(prefers-reduced-motion:reduce){.owl-guide.owl-on-journey,.owl-guide.owl-perched{animation:none!important}}
+</style>
 </body></html>
