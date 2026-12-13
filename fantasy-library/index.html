@@ -464,7 +464,7 @@ document.getElementById('search').addEventListener('input',render);document.quer
  <!-- anime eyes -->
  <g class="owl-eyes">
   <ellipse cx="68" cy="86" rx="14" ry="17" fill="url(#owlIris)"/><ellipse cx="112" cy="86" rx="14" ry="17" fill="url(#owlIris)"/>
-  <ellipse cx="68" cy="89" rx="6" ry="10" fill="#142d48"/><ellipse cx="112" cy="89" rx="6" ry="10" fill="#142d48"/>
+  <ellipse class="owl-pupil" cx="68" cy="89" rx="6" ry="10" fill="#142d48"/><ellipse class="owl-pupil" cx="112" cy="89" rx="6" ry="10" fill="#142d48"/>
   <circle cx="73" cy="79" r="5" fill="#fff"/><circle cx="117" cy="79" r="5" fill="#fff"/>
   <circle cx="63" cy="94" r="2.5" fill="#b8f1ff"/><circle cx="107" cy="94" r="2.5" fill="#b8f1ff"/>
  </g>
@@ -582,4 +582,57 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(fal
 .owl-guide.owl-perched .owl-wing-left,.owl-guide.owl-perched .owl-wing-right{animation-duration:1.35s}
 @media(prefers-reduced-motion:reduce){.owl-guide.owl-on-journey,.owl-guide.owl-perched{animation:none!important}}
 </style>
+
+<style id="moonfeather-personality">
+.owl-pupil{transform-box:fill-box;transform-origin:center;transition:transform .22s ease-out}
+.owl-guide.owl-perched .owl-eyes{animation:none!important;transform:scaleY(.12);transform-origin:center}
+.owl-guide.owl-perched .owl-wing-left,.owl-guide.owl-perched .owl-wing-right{animation-duration:1.9s!important}
+.owl-guide.owl-perched:after{content:"z";position:absolute;right:12%;top:2%;font:italic 24px Georgia,serif;color:#e5f6ff;text-shadow:0 0 12px #83d8ff;animation:moonZzz 1.7s ease-in-out infinite}
+@keyframes moonZzz{0%{opacity:0;transform:translate(0,8px) scale(.7)}45%{opacity:1}100%{opacity:0;transform:translate(13px,-20px) scale(1.12)}}
+.owl-bubble{transition:opacity .25s ease,transform .25s ease}
+.owl-bubble:not([hidden]){animation:owlBubbleIn .3s ease-out}
+@keyframes owlBubbleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.owl-pupil,.owl-bubble{transition:none}.owl-guide.owl-perched:after{animation:none}}
+</style>
+<script id="moonfeather-personality-script">
+(()=>{
+ const owl=document.querySelector('.owl-guide');
+ const bubble=document.getElementById('owlBubble');
+ if(!owl||!bubble)return;
+ let bubbleTimer;
+ function speak(message,delay=3600){
+  bubble.textContent=message; bubble.hidden=false;
+  clearTimeout(bubbleTimer);
+  bubbleTimer=setTimeout(()=>{if(!moonfeatherJourney)bubble.hidden=true},delay);
+ }
+ document.addEventListener('pointermove',event=>{
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches||moonfeatherJourney)return;
+  const r=owl.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const x=Math.max(-3.2,Math.min(3.2,(event.clientX-cx)/Math.max(1,r.width)*7));
+  const y=Math.max(-2.4,Math.min(2.4,(event.clientY-cy)/Math.max(1,r.height)*5));
+  owl.style.setProperty('--gaze-x',x+'px');
+  owl.style.setProperty('--gaze-y',y+'px');
+  owl.querySelectorAll('.owl-pupil').forEach(p=>p.style.transform='translate('+x+'px,'+y+'px)');
+ });
+ owl.addEventListener('pointerleave',()=>{
+  owl.querySelectorAll('.owl-pupil').forEach(p=>p.style.transform='translate(0,0)');
+ });
+ const originalReadStory=window.readStory;
+ if(typeof originalReadStory==='function'){
+  window.readStory=function(id){
+   originalReadStory(id);
+   const t=Array.isArray(window.tales)?window.tales.find(x=>x.id===id):null;
+   speak(t?'A new tale! Excellent choice. Let’s see where it leads… 📖':'A new story is opening! 📖');
+  };
+ }
+ const originalChapter=window.openWhisperChapter;
+ if(typeof originalChapter==='function'){
+  window.openWhisperChapter=function(n){
+   originalChapter(n);
+   speak('Another page of the forest’s secrets… keep reading! ✨',2600);
+  };
+ }
+})();
+</script>
 </body></html>
