@@ -333,7 +333,7 @@ body:after{
 </style>
 </head><body>
 <header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
-<main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><div class="tree-door"></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div></div></section>
+<main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Open the mysterious treehouse door" aria-controls="secretDoorPanel" aria-expanded="false" onclick="toggleSecretDoor()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><button class="owl-nook" type="button" aria-label="Moonfeather’s little owl house" onclick="showOwlNook()"><span class="nook-owl">🦉</span><span class="nook-glow"></span></button><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div></div></section>
 <section class="searchbar"><div><p class="eyebrow">THE FOREST CATALOGUE</p><h2>Find a story among the branches</h2></div><input id="search" placeholder="Search titles, worlds, or authors…" aria-label="Search stories"></section>
 <section id="stories" class="section"><div class="head"><div><p class="eyebrow">GATHERED BY THE FOREST KEEPERS</p><h2>Stories from the treehouse</h2></div><span class="tag">BOOKS FROM THE WHISPERING WOODS</span></div><div class="cards" id="catalog"></div></section>
 <section class="quote"><p>“There are libraries that hold books, and libraries that hold <em>entire universes.</em>”</p><small class="eyebrow">— A NOTE FOUND IN THE EASTERN WING</small></section>
@@ -475,4 +475,50 @@ document.getElementById('search').addEventListener('input',render);document.quer
 </g>
 </svg>
 </button>
+
+<style id="secret-treehouse-door">
+.tree-door{appearance:none;padding:0;cursor:pointer;z-index:2;transform-style:preserve-3d;perspective:700px;transition:filter .3s;overflow:visible}
+.tree-door:before{content:"";position:absolute;inset:3px 4px 0;border-radius:70px 70px 0 0;background:repeating-linear-gradient(90deg,#4a301e 0 16px,#795536 17px 21px,#523821 22px 29px);border:2px solid #c49a5a;transform-origin:left center;transition:transform .85s cubic-bezier(.2,.8,.2,1),filter .5s;box-shadow:inset 0 0 22px #160d08}
+.tree-door:after{content:"";position:absolute;inset:18px 15px 12px;border:1px solid #d8b66e;border-radius:58px 58px 0 0;pointer-events:none}
+.tree-door .door-knob{position:absolute;right:17px;top:56%;z-index:3;color:#ffe7a4;font-size:19px;text-shadow:0 0 12px #ffdc82}
+.tree-door .door-rune{position:absolute;top:32%;left:0;right:0;z-index:3;color:#e7cc8a;font:30px 'Uncial Antiqua';text-shadow:0 0 15px #f3d98a;pointer-events:none}
+.tree-door.is-open:before{transform:rotateY(-67deg);filter:brightness(1.3)}
+.tree-door.is-open{filter:drop-shadow(0 0 18px #f2d58d)}
+.owl-nook{position:absolute;z-index:4;top:43%;right:calc(50% - 142px);width:62px;height:72px;border:5px solid #49301e;border-radius:50% 50% 44% 44%;background:radial-gradient(ellipse,#080f0a 0 48%,#51351f 52% 68%,#a77c48 72%);box-shadow:inset 0 0 14px #000,0 0 15px #f4ce79aa;display:grid;place-items:center;cursor:pointer;padding:0;animation:nookBob 3.5s ease-in-out infinite}
+.nook-owl{font-size:34px;filter:drop-shadow(0 0 7px #fff0c5);animation:nookPeek 4s ease-in-out infinite}
+.nook-glow{position:absolute;inset:-8px;border-radius:50%;box-shadow:0 0 15px #f6d58a66;pointer-events:none}
+@keyframes nookBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes nookPeek{0%,35%,100%{transform:translateY(5px)}48%,80%{transform:translateY(-2px)}}
+.secret-door-panel{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:20px;background:#06120edb;backdrop-filter:blur(7px)}
+.secret-door-panel.visible{display:grid;animation:doorFade .35s ease}
+.secret-door-card{position:relative;width:min(470px,100%);padding:32px 25px;text-align:center;border:2px solid #c6a15f;background:radial-gradient(ellipse at top,#3c5a3a,#172b20 72%);box-shadow:0 0 55px #d9b76e44,inset 0 0 25px #e5c77b12;color:#f4e9ce}
+.secret-door-card:before,.secret-door-card:after{content:"✦";position:absolute;color:#f0d28b;font-size:22px;top:12px}.secret-door-card:before{left:14px}.secret-door-card:after{right:14px}
+.secret-door-card .lock-mark{font-size:42px;color:#f0d28b;text-shadow:0 0 20px #f0d28b88}
+.secret-door-card h2{font:25px 'Uncial Antiqua';color:#f0d99e}
+.secret-door-card p{font:19px/1.6 'IM Fell English',serif;color:#e0d4b5}
+.secret-door-card .btn{margin-top:12px}
+@keyframes doorFade{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(max-width:800px){.owl-nook{right:calc(50% - 121px);top:43%;width:53px;height:62px}.nook-owl{font-size:29px}}
+@media(max-width:460px){.owl-nook{right:calc(50% - 108px);top:40%;width:47px;height:56px}.nook-owl{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.nook-owl,.owl-nook{animation:none!important}.tree-door:before{transition:none}}
+</style>
+<div id="secretDoorPanel" class="secret-door-panel" role="dialog" aria-modal="true" aria-labelledby="secretDoorTitle" onclick="if(event.target===this)toggleSecretDoor(false)">
+ <div class="secret-door-card"><div class="lock-mark">🔒</div><p class="eyebrow">A HIDDEN ROOM · SEALED BY AN OLD SPELL</p><h2 id="secretDoorTitle">The Moonlit Archive</h2><p>Beyond this little door lies a forgotten room, where the forest keeps its oldest stories. The silver lock is still sleeping. It will not open just yet.</p><p class="tag">STATUS · LOCKED</p><button class="btn" type="button" onclick="toggleSecretDoor(false)">Return to the library</button></div>
+</div>
+<script>
+function toggleSecretDoor(force){
+ const door=document.querySelector('.tree-door'),panel=document.getElementById('secretDoorPanel');
+ const open=typeof force==='boolean'?force:!panel.classList.contains('visible');
+ panel.classList.toggle('visible',open);door.classList.toggle('is-open',open);
+ door.setAttribute('aria-expanded',String(open));
+ document.body.style.overflow=open?'hidden':'';
+}
+function showOwlNook(){
+ const bubble=document.getElementById('owlBubble');
+ bubble.textContent='Hoo! This is my little tree hollow. The Moonlit Archive behind that door is still locked… ✨';
+ bubble.hidden=false;
+ document.querySelector('.owl-guide')?.setAttribute('aria-expanded','true');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(false)});
+</script>
 </body></html>
