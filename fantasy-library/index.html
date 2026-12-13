@@ -977,4 +977,55 @@ function toggleDoorCrack(force){
 }
 window.toggleSecretDoor=toggleDoorCrack;
 </script>
+
+<style id="moonfeather-chatbar-style">
+#moonfeather-chat{position:fixed;z-index:30;left:18px;bottom:18px;width:min(390px,calc(100vw - 36px));font-family:'IM Fell English',serif;color:#f5e9ce}
+#moonfeather-chat .chat-toggle{display:flex;align-items:center;gap:10px;border:1px solid #d9bd7c;background:linear-gradient(135deg,#294b35,#12251b);color:#f5dfa1;padding:11px 16px;border-radius:28px;box-shadow:0 8px 26px #0008;cursor:pointer;font:14px 'Uncial Antiqua',serif}
+#moonfeather-chat .chat-toggle span:first-child{font-size:24px}
+#moonfeather-chat .chat-panel{margin-bottom:10px;border:1px solid #c5a66c;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#203b2a,#0d1d15);box-shadow:0 16px 45px #000b}
+#moonfeather-chat .chat-head{padding:12px 15px;background:#2a4933;border-bottom:1px solid #9a7a49;display:flex;justify-content:space-between;align-items:center}
+#moonfeather-chat .chat-head strong{font:13px 'Uncial Antiqua',serif;color:#f1d797}
+#moonfeather-chat .chat-head button{background:none;border:0;color:#f4e5c4;font-size:22px;cursor:pointer}
+#moonfeather-chat .chat-log{height:220px;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px}
+#moonfeather-chat .chat-msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:17px;line-height:1.4}
+#moonfeather-chat .chat-msg.owl{align-self:flex-start;background:#304b36;border:1px solid #7e8e5e}
+#moonfeather-chat .chat-msg.you{align-self:flex-end;background:#5d482d;border:1px solid #b38b50;color:#fff0ce}
+#moonfeather-chat .chat-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #806b45}
+#moonfeather-chat input{min-width:0;flex:1;background:#0b1912;border:1px solid #947b4c;border-radius:8px;padding:11px;color:#fff0d1;font:16px 'IM Fell English',serif}
+#moonfeather-chat .send{border:1px solid #e0c782;border-radius:8px;background:linear-gradient(135deg,#e0c782,#a77b42);color:#1d291d;padding:0 14px;font:12px 'Uncial Antiqua',serif;cursor:pointer}
+#moonfeather-chat .chat-note{padding:0 12px 9px;color:#bdb99d;font-size:12px}
+@media(max-width:520px){#moonfeather-chat{left:10px;bottom:10px;width:min(350px,calc(100vw - 20px))}#moonfeather-chat .chat-log{height:190px}}
+</style>
+<div id="moonfeather-chat" aria-label="Chat with Moonfeather">
+ <section class="chat-panel" id="moonfeather-chat-panel" hidden>
+  <div class="chat-head"><strong>🦉 MOONFEATHER · OWL COMPANION</strong><button type="button" aria-label="Close owl chat" onclick="toggleMoonfeatherChat(false)">×</button></div>
+  <div class="chat-log" id="moonfeather-chat-log" aria-live="polite"><div class="chat-msg owl">Hoo-hoo! Welcome, wanderer. Ask me about the library, its stories, or where to begin. ✨</div></div>
+  <form class="chat-compose" onsubmit="sendMoonfeatherChat(event)"><input id="moonfeather-chat-input" maxlength="240" autocomplete="off" placeholder="Whisper a message to the owl..." aria-label="Message Moonfeather"><button class="send" type="submit">SEND</button></form>
+  <div class="chat-note">Moonfeather is a storybook guide with prepared replies.</div>
+ </section>
+ <button class="chat-toggle" type="button" onclick="toggleMoonfeatherChat()"><span>🦉</span><span>Chat with Moonfeather</span></button>
+</div>
+<script id="moonfeather-chatbar-controller">
+function toggleMoonfeatherChat(force){
+ const p=document.getElementById('moonfeather-chat-panel');if(!p)return;
+ p.hidden=typeof force==='boolean'?!force:!p.hidden;
+ if(!p.hidden)document.getElementById('moonfeather-chat-input')?.focus();
+}
+function sendMoonfeatherChat(event){
+ event?.preventDefault();const input=document.getElementById('moonfeather-chat-input'),log=document.getElementById('moonfeather-chat-log');
+ const message=(input?.value||'').trim();if(!message||!log)return;
+ const add=(text,who)=>{const b=document.createElement('div');b.className='chat-msg '+who;b.textContent=text;log.appendChild(b);log.scrollTop=log.scrollHeight};
+ add(message,'you');input.value='';
+ const q=message.toLowerCase();let reply;
+ if(/hello|hi\b|hey|good morning/.test(q))reply='Hoo-hoo! A lovely day for getting lost in a story. What kind of tale calls to you?';
+ else if(/story|book|read|chapter/.test(q))reply='The shelves are full of beginnings! Visit the story shelves and choose a book that catches your eye. I can help you find your next adventure.';
+ else if(/who are you|your name|moonfeather/.test(q))reply='I am Moonfeather, the little guardian of Whispering Woods Library. I keep watch over curious readers and their stories.';
+ else if(/help|where|start|guide/.test(q))reply='Start with the story shelves. You can search by title, explore a collection, or open a book to read its chapters. The little door is just a door for now.';
+ else if(/fantasy|magic|dragon|fairy|wizard/.test(q))reply='Ah, splendid choices! I adore tales of enchanted forests, ancient magic, and brave wanderers. Try the fantasy and adventure shelves.';
+ else if(/thank/.test(q))reply='You are most welcome, little wanderer. May the next page bring a little wonder. ✨';
+ else reply='Hoo... that is an interesting question. I am still learning the library, but I can guide you to books, chapters, and magical adventures. Try asking me about stories or where to begin.';
+ window.setTimeout(()=>add(reply,'owl'),280);
+}
+</script>
+
 </body></html>
