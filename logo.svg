@@ -1,11 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" role="img" aria-label="CreatorBoost">
-<defs><linearGradient id="cbg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#168eea"/><stop offset=".55" stop-color="#4265f4"/><stop offset="1" stop-color="#9638e9"/></linearGradient></defs>
-<rect width="520" height="160" rx="18" fill="#fff"/>
-<g fill="url(#cbg)">
-<path d="M150 10C111 30 91 58 77 91c25-12 48-20 77-24-17 18-36 43-49 79 48-29 83-66 89-110 2-13 0-21-3-26-12 1-25 1-41 0Z"/>
-<path d="M70 96c25-22 54-34 89-41-20 20-40 47-51 91-19-13-32-29-38-50Z"/>
-<path d="M91 147c8-33 25-60 49-82 1 30-9 60-31 91-7-2-13-5-18-9Z"/>
-</g>
-<text x="205" y="75" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="800" fill="#08080c">Creator</text>
-<text x="205" y="133" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="800" fill="url(#cbg)">Boost</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" shape-rendering="crispEdges" role="img" aria-label="CreatorBoost pixel glitch CB logo">
+  <path d="M18 5H78V11H89V25H95V71H89V85H78V91H18V85H7V71H1V25H7V11H18Z" fill="#05060b"/>
+  <path d="M20 12H76V18H84V29H90V67H84V78H76V84H20V78H12V67H6V29H12V18H20Z" fill="#263447"/>
+  <g fill="#20d6c8" opacity=".95">
+    <path d="M12 30h7v36h-7zM19 23h7v7h-7zM19 66h7v7h-7z"/>
+    <path d="M25 42h7v7h-7zM25 56h7v7h-7z"/>
+  </g>
+  <g fill="#e43eaa" opacity=".95">
+    <path d="M77 18h7v7h-7zM84 25h7v14h-7zM84 57h7v14h-7zM77 71h7v7h-7z"/>
+    <path d="M67 30h7v7h-7zM67 64h7v7h-7z"/>
+  </g>
+  <g fill="#f7f8fc">
+    <path d="M31 29h30v7H31zM24 36h7v7h-7zM24 43h7v7h-7zM24 50h7v7h-7zM24 57h7v7h-7zM31 64h30v7H31z"/>
+    <path d="M58 36h7v28h-7zM65 36h14v7H65zM79 43h7v7h-7zM65 50h14v7H65zM79 57h7v7h-7zM65 64h14v7H65z"/>
+  </g>
+  <g fill="#20d6c8" opacity=".9">
+    <path d="M17 42h7v7h-7zM17 57h7v7h-7z"/>
+  </g>
+  <g fill="#e43eaa" opacity=".9">
+    <path d="M84 42h6v7h-6zM84 57h6v7h-6z"/>
+  </g>
 </svg>
