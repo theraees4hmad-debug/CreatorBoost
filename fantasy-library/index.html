@@ -332,8 +332,8 @@ body:after{
 }
 </style>
 </head><body>
-<header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a><a href="#story-game" onclick="openStoryGame()">Play game ✦</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
-<main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><button class="btn" type="button" onclick="openStoryGame()">Enter the adventure ✦</button><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Open the mysterious treehouse door" aria-controls="secretDoorPanel" aria-expanded="false" onclick="toggleSecretDoor()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><div class="owl-nook" aria-label="Moonfeather’s empty owl house"><span class="nook-glow"></span></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div><div class="forest-magic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
+<main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Open the mysterious treehouse door" aria-controls="secretDoorPanel" aria-expanded="false" onclick="toggleSecretDoor()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><div class="owl-nook" aria-label="Moonfeather’s empty owl house"><span class="nook-glow"></span></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div><div class="forest-magic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
 <section class="searchbar"><div><p class="eyebrow">THE FOREST CATALOGUE</p><h2>Find a story among the branches</h2></div><input id="search" placeholder="Search titles, worlds, or authors…" aria-label="Search stories"></section>
 <section id="stories" class="section"><div class="head"><div><p class="eyebrow">GATHERED BY THE FOREST KEEPERS</p><h2>Stories from the treehouse</h2></div><span class="tag">BOOKS FROM THE WHISPERING WOODS</span></div><div class="cards" id="catalog"></div></section>
 <section class="quote"><p>“There are libraries that hold books, and libraries that hold <em>entire universes.</em>”</p><small class="eyebrow">— A NOTE FOUND IN THE EASTERN WING</small></section>
@@ -977,84 +977,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(fal
 </script>
 
 <style id="whispering-story-game-styles">
-#story-game{position:fixed;inset:0;z-index:10000;display:none;overflow:auto;background:radial-gradient(ellipse at 50% 0,#496a48,#14291e 65%,#08140e);color:#f6edcf;padding:clamp(12px,3vw,32px)}
-#story-game.active{display:block;animation:gameFade .35s ease both}@keyframes gameFade{from{opacity:0}to{opacity:1}}
-.game-shell{max-width:1120px;margin:auto;border:1px solid #c6a66a;background:linear-gradient(145deg,#1d3829f5,#0d1d15f8);box-shadow:0 20px 70px #000a;padding:clamp(14px,3vw,28px);min-height:calc(100vh - 24px)}
-.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #8d7549;padding-bottom:14px}
-.game-title{font:clamp(20px,4vw,30px) 'Uncial Antiqua',serif;color:#f0d28b;margin:0}.game-sub{color:#c9c09e;font:italic 17px 'IM Fell English',serif}
-.game-close,.game-action{border:1px solid #d6b875;background:linear-gradient(135deg,#e0c782,#a77a42);color:#17251a;padding:11px 16px;min-height:44px;font:12px 'Uncial Antiqua',serif;cursor:pointer;border-radius:3px}
-.game-action.alt{background:#1c382a;color:#f2dfb3}.game-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,.8fr);gap:18px;margin-top:18px}
-.game-scene{position:relative;min-height:390px;border:1px solid #9c8557;overflow:hidden;background:linear-gradient(#182b38 0%,#314b45 48%,#1a3828 49%,#102318 100%);box-shadow:inset 0 0 70px #07130c}
-.game-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,#f3e1a8 0 3%,transparent 3.5%),radial-gradient(ellipse at 50% 100%,#527044 0 25%,transparent 26%),radial-gradient(ellipse at 10% 65%,#294b32 0 22%,transparent 23%),radial-gradient(ellipse at 90% 66%,#294b32 0 24%,transparent 25%)}
-.game-scene[data-scene="library"]{background:linear-gradient(#172b29,#40533b 55%,#392b20 56%,#1b2519)}
-.game-scene[data-scene="tower"]{background:linear-gradient(#111d35,#55476b 55%,#24382c 56%,#101e16)}
-.game-scene[data-scene="kingdom"]{background:linear-gradient(#243d57,#d19c69 58%,#435638 59%,#15281b)}
-.game-scene .scene-heading{position:absolute;left:16px;top:14px;z-index:2;font:15px 'Uncial Antiqua',serif;color:#ffe5a3;text-shadow:0 2px 8px #000}
-.game-hotspot{position:absolute;z-index:3;border:1px solid #f0d28b;background:#17271ddd;color:#ffedc3;padding:10px 12px;border-radius:30px;font:14px 'IM Fell English',serif;cursor:pointer;box-shadow:0 0 18px #f0d28b55;animation:hotspotPulse 2.6s ease-in-out infinite}
-@keyframes hotspotPulse{50%{box-shadow:0 0 26px #f0d28b99;transform:translateY(-3px)}}
-.game-hotspot:focus-visible{outline:3px solid white;outline-offset:3px}
-.game-hotspot[data-id="lantern"]{left:12%;top:43%}.game-hotspot[data-id="stone"]{left:43%;top:72%}.game-hotspot[data-id="fox"]{right:10%;top:55%}.game-hotspot[data-id="gate"]{right:12%;bottom:8%}
-.game-hotspot[data-id="shelf"]{left:12%;top:45%}.game-hotspot[data-id="map"]{right:12%;top:58%}.game-hotspot[data-id="owl"]{left:45%;top:25%}
-.game-side{border:1px solid #8d7549;background:#172d21;padding:16px;display:flex;flex-direction:column;gap:12px}
-.game-side h3{font:16px 'Uncial Antiqua',serif;color:#e9cd8d;margin:0}
-.game-story{font:19px/1.65 'IM Fell English',serif;color:#eee4ce;min-height:110px}
-.game-status{padding:12px;background:#0b1b13;border:1px solid #61764e;color:#e8d69e;font:15px 'IM Fell English',serif;min-height:54px}
-.game-inventory{display:flex;gap:8px;flex-wrap:wrap}.game-item{padding:7px 9px;border:1px solid #927b4c;background:#243c2b;font:13px 'IM Fell English',serif}
-.game-choices{display:flex;gap:8px;flex-wrap:wrap}.game-choices button{flex:1 1 130px}
-.game-progress{height:7px;background:#0a180f;border:1px solid #806a42}.game-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8cae70,#f0d28b);transition:width .4s}
-@media(max-width:760px){.game-grid{grid-template-columns:1fr}.game-scene{min-height:330px}.game-side{min-height:0}.game-story{min-height:0}.game-hotspot{font-size:13px;padding:9px 10px}}
-@media(prefers-reduced-motion:reduce){#story-game.active,.game-hotspot{animation:none!important;transition:none!important}}
 </style>
-<section id="story-game" role="dialog" aria-modal="true" aria-label="Whispering Woods story adventure">
- <div class="game-shell">
-  <header class="game-top"><div><h2 class="game-title">The Lantern Keeper's Quest</h2><div class="game-sub">An interactive tale from the Whispering Woods</div></div><button class="game-close" onclick="closeStoryGame()">Return to library ✕</button></header>
-  <div class="game-grid">
-   <div><div class="game-scene" id="gameScene" data-scene="forest"><div class="scene-heading" id="gameLocation">THE WHISPERING FOREST</div>
-    <button class="game-hotspot" data-id="lantern" onclick="gameExplore('lantern')">🏮 Old lantern</button>
-    <button class="game-hotspot" data-id="stone" onclick="gameExplore('stone')">🪨 Rune stone</button>
-    <button class="game-hotspot" data-id="fox" onclick="gameExplore('fox')">🦊 Woodland fox</button>
-    <button class="game-hotspot" data-id="gate" onclick="gameExplore('gate')">🌉 Moon bridge</button>
-   </div>
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap"><span class="game-sub">Quest progress</span><span id="gameProgressText" class="game-sub">0 / 3 discoveries</span></div><div class="game-progress"><span id="gameProgressBar"></span></div>
-   </div>
-   <aside class="game-side"><h3 id="gameChapter">CHAPTER I · THE DARKENED LANTERN</h3><div class="game-story" id="gameStory" aria-live="polite">The village lantern has gone dark. Without its glow, the paths home are disappearing. Explore the forest and find out what happened. Tap the glowing places in the scene to investigate.</div><div class="game-status" id="gameStatus">Your adventure has begun. Explore every glowing place.</div><h3>YOUR SATCHEL</h3><div class="game-inventory" id="gameInventory"><span class="game-item">Empty for now</span></div><h3>YOUR CHOICES</h3><div class="game-choices" id="gameChoices"><button class="game-action alt" onclick="gameExplore('lantern')">Inspect the lantern</button></div><button class="game-action alt" onclick="gameReset()">Restart adventure ↻</button></aside>
-  </div>
- </div>
-</section>
-<script id="whispering-story-game-controller">
-(()=>{
- const panel=document.getElementById('story-game');if(!panel)return;
- const state={items:[],seen:[],scene:'forest',ending:false};
- const descriptions={
-  lantern:{title:'The Old Lantern',text:'The lantern is cold, but a tiny silver spark trembles inside its glass. Someone has left a note beneath it: “The light remembers the way, if you remember the promise.”',item:'Silver Spark',status:'You carefully collect the silver spark.'},
-  stone:{title:'The Rune Stone',text:'Three runes are carved into the moss: a leaf, a star, and a crescent moon. The crescent glows when you bring the silver spark near it.',item:'Moon Rune',status:'The stone gives you a smooth moon rune.'},
-  fox:{title:'The Woodland Fox',text:'A russet fox steps from the ferns. “The bridge is shy,” it says. “It appears only to those who carry a light and show kindness.” It bows and leaves a little feather.',item:'Fox Feather',status:'The fox trusts you with a bright feather.'}
- };
- window.openStoryGame=()=>{panel.classList.add('active');document.body.style.overflow='hidden';};
- window.closeStoryGame=()=>{panel.classList.remove('active');document.body.style.overflow='';};
- window.gameExplore=(id)=>{
-  const story=document.getElementById('gameStory'),status=document.getElementById('gameStatus'),choices=document.getElementById('gameChoices');
-  if(state.ending){status.textContent='Your tale is complete. You can restart to explore another path.';return;}
-  if(descriptions[id]){
-   const d=descriptions[id];story.innerHTML='<strong>'+d.title+'</strong><br>'+d.text;
-   if(!state.seen.includes(id)){state.seen.push(id);state.items.push(d.item);status.textContent=d.status;}else status.textContent='You have already explored this place. The forest remembers your visit.';
-   if(id==='fox'){choices.innerHTML='<button class="game-action alt" onclick="gameChoice(\'kind\')">Thank the fox</button><button class="game-action alt" onclick="gameChoice(\'question\')">Ask about the bridge</button>';}
-   else choices.innerHTML='<button class="game-action alt" onclick="gameExplore(\'gate\')">Visit the moon bridge →</button>';
-  }else if(id==='gate'){
-   if(state.items.length<3){story.textContent='The Moon Bridge is only a pale outline over the stream. A voice in the mist says: “Bring a light, a sign, and a friend’s kindness.”';status.textContent='The bridge needs three discoveries. Look around the forest.';choices.innerHTML='<button class="game-action alt" onclick="gameExplore(\'lantern\')">Search the lantern</button><button class="game-action alt" onclick="gameExplore(\'stone\')">Read the rune stone</button><button class="game-action alt" onclick="gameExplore(\'fox\')">Meet the fox</button>';return;}
-   state.scene='kingdom';state.ending=true;document.getElementById('gameScene').dataset.scene='kingdom';document.getElementById('gameLocation').textContent='THE KINGDOM OF MOONFALL';
-   document.getElementById('gameScene').querySelectorAll('.game-hotspot').forEach(x=>x.remove());
-   story.innerHTML='<strong>The Bridge of Remembering</strong><br>The silver spark rises, the moon rune shines, and the fox feather turns in the breeze. A bridge of pale light unfurls across the stream. On the far bank, the village lanterns awaken one by one. The fox watches as the keeper whispers the old promise: “No traveller shall be left without a light.” The forest has remembered. And so have you.';
-   status.textContent='Quest complete! You restored the lantern and opened the way to Moonfall.';
-   choices.innerHTML='<button class="game-action" onclick="gameReset()">Play again ↻</button>';
-  }
-  update();
- };
- window.gameChoice=(choice)=>{const story=document.getElementById('gameStory'),status=document.getElementById('gameStatus');if(choice==='kind'){story.textContent='“Kindness is a rare magic,” says the fox. It trots beside you for a moment, and the path ahead grows warmer.';status.textContent='You chose kindness. The fox feather is yours.';}else{story.textContent='“The bridge listens,” says the fox. “It hears what you carry, but more importantly, how you treat others.”';status.textContent='The fox has shared a secret with you.';}document.getElementById('gameChoices').innerHTML='<button class="game-action alt" onclick="gameExplore(\'gate\')">Approach the moon bridge →</button>';};
- function update(){document.getElementById('gameInventory').innerHTML=state.items.length?state.items.map(x=>'<span class="game-item">✦ '+x+'</span>').join(''):'<span class="game-item">Empty for now</span>';document.getElementById('gameProgressText').textContent=state.seen.length+' / 3 discoveries';document.getElementById('gameProgressBar').style.width=(state.seen.length/3*100)+'%';}
- window.gameReset=()=>{state.items=[];state.seen=[];state.scene='forest';state.ending=false;const scene=document.getElementById('gameScene');scene.dataset.scene='forest';document.getElementById('gameLocation').textContent='THE WHISPERING FOREST';scene.innerHTML='<div class="scene-heading" id="gameLocation">THE WHISPERING FOREST</div><button class="game-hotspot" data-id="lantern" onclick="gameExplore(\'lantern\')">🏮 Old lantern</button><button class="game-hotspot" data-id="stone" onclick="gameExplore(\'stone\')">🪨 Rune stone</button><button class="game-hotspot" data-id="fox" onclick="gameExplore(\'fox\')">🦊 Woodland fox</button><button class="game-hotspot" data-id="gate" onclick="gameExplore(\'gate\')">🌉 Moon bridge</button>';document.getElementById('gameChapter').textContent='CHAPTER I · THE DARKENED LANTERN';document.getElementById('gameStory').textContent='The village lantern has gone dark. Without its glow, the paths home are disappearing. Explore the forest and find out what happened. Tap the glowing places in the scene to investigate.';document.getElementById('gameStatus').textContent='Your adventure has begun. Explore every glowing place.';document.getElementById('gameChoices').innerHTML='<button class="game-action alt" onclick="gameExplore(\'lantern\')">Inspect the lantern</button>';update();};
- panel.addEventListener('click',e=>{if(e.target===panel)window.closeStoryGame()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('active'))window.closeStoryGame()});
-})();
-</script>
+
 </body></html>
