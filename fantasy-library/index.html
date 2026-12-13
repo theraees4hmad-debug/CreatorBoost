@@ -503,7 +503,26 @@ document.getElementById('search').addEventListener('input',render);document.quer
 @media(prefers-reduced-motion:reduce){.nook-owl,.owl-nook{animation:none!important}.tree-door:before{transition:none}}
 </style>
 <div id="secretDoorPanel" class="secret-door-panel" role="dialog" aria-modal="true" aria-labelledby="secretDoorTitle" onclick="if(event.target===this)toggleSecretDoor(false)">
- <div class="secret-door-card"><div class="lock-mark">🔒</div><p class="eyebrow">A HIDDEN ROOM · SEALED BY AN OLD SPELL</p><h2 id="secretDoorTitle">The Moonlit Archive</h2><p>Beyond this little door lies a forgotten room, where the forest keeps its oldest stories. The silver lock is still sleeping. It will not open just yet.</p><p class="tag">STATUS · LOCKED</p><button class="btn" type="button" onclick="toggleSecretDoor(false)">Return to the library</button></div>
+ <div class="secret-door-card archive-card">
+  <section id="moonlitPuzzle">
+   <div class="lock-mark">🔐</div><p class="eyebrow">A RIDDLE GUARDS THE WAY</p>
+   <h2 id="secretDoorTitle">The Moonlit Archive</h2>
+   <p class="archive-intro">An ancient silver lock glimmers on the little door. A whisper curls through the keyhole:</p>
+   <blockquote class="archive-riddle">“I have pages, but I am not a tree. I hold many worlds, but have no doors. What am I?”</blockquote>
+   <label class="archive-label" for="archiveAnswer">Your answer</label>
+   <input id="archiveAnswer" class="archive-answer" type="text" autocomplete="off" placeholder="Type the answer..." onkeydown="if(event.key==='Enter')solveMoonlitPuzzle()">
+   <p id="archiveHint" class="archive-hint" aria-live="polite">A little hint: you can find me on a library shelf.</p>
+   <button class="btn archive-unlock" type="button" onclick="solveMoonlitPuzzle()">Unlock the silver lock ✨</button>
+  </section>
+  <section id="moonlitRoom" hidden>
+   <div class="lock-mark">🌙</div><p class="eyebrow">THE DOOR HAS OPENED</p>
+   <h2>The Moonlit Archive</h2>
+   <div class="archive-room-art" aria-hidden="true"><span>🕯️</span><span>📚</span><span>✨</span><span>📖</span><span>🌙</span></div>
+   <p class="archive-intro">Moonlight spills across the ancient shelves. Dusty stars drift between the books.</p>
+   <div class="owl-dialogue" aria-live="polite"><span class="dialogue-name">🦉 Moonfeather says</span><p id="moonfeatherWords">Hello! I’m Moonfeather, keeper of this hidden archive.</p><button class="btn speak-again" type="button" onclick="speakMoonfeather()">🔊 Hear Moonfeather again</button></div>
+   <button class="btn" type="button" onclick="toggleSecretDoor(false)">Return to the library</button>
+  </section>
+ </div>
 </div>
 <script>
 function toggleSecretDoor(force){
@@ -789,6 +808,91 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(fal
   button.setAttribute('aria-pressed','false');button.textContent='♫ Play magical music';
  }
  button.addEventListener('click',()=>playing?stop():start());
+})();
+</script>
+<style id="moonlit-archive-puzzle-style">
+.archive-card{width:min(520px,100%);max-height:min(88vh,780px);overflow:auto;border-radius:18px}
+.archive-intro{margin:10px auto 15px;max-width:420px}
+.archive-riddle{margin:18px 0;padding:17px 18px;border:1px solid #d8bb78;border-radius:12px;background:#101d18a8;color:#f8e9bd;font:italic 20px/1.55 'IM Fell English',serif;box-shadow:inset 0 0 20px #d9b76e16}
+.archive-label{display:block;margin:12px 0 7px;color:#f0d99e;font:16px 'Uncial Antiqua',serif}
+.archive-answer{display:block;width:min(100%,340px);margin:0 auto;padding:13px 14px;border:1px solid #d8bb78;border-radius:9px;background:#f7edd8;color:#253326;font:18px Georgia,serif;text-align:center;outline-offset:3px}
+.archive-hint{min-height:26px;font-size:15px!important;color:#e9ce91!important}
+.archive-unlock{margin-top:5px!important}
+.archive-room-art{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px auto;padding:19px 10px;border:1px solid #d8bb78;border-radius:14px;background:radial-gradient(ellipse,#675238,#172b20 75%);font-size:clamp(27px,7vw,43px);box-shadow:inset 0 0 28px #f4d28b22}
+.archive-room-art span{animation:archiveFloat 3s ease-in-out infinite}
+.archive-room-art span:nth-child(2n){animation-delay:-1.3s}
+@keyframes archiveFloat{50%{transform:translateY(-8px) rotate(4deg)}}
+.owl-dialogue{margin:18px 0;padding:16px;border:1px solid #d8bb78;border-radius:13px;background:#0e1b16a8;text-align:left}
+.dialogue-name{color:#f3d99b;font:16px 'Uncial Antiqua',serif}
+.owl-dialogue p{margin:9px 0;color:#fff0ce;font:19px/1.6 'IM Fell English',serif}
+.speak-again{margin:3px 0 0!important;font-size:14px!important}
+.moonfeather-flight-clone{position:fixed!important;z-index:100000!important;width:clamp(74px,19vw,118px)!important;height:auto!important;pointer-events:none!important;margin:0!important;filter:drop-shadow(0 0 17px #d8c6ff)}
+@media(max-width:520px){.archive-card{padding:28px 17px}.archive-riddle{font-size:18px}.archive-room-art{gap:9px}}
+@media(prefers-reduced-motion:reduce){.archive-room-art span{animation:none!important}}
+</style>
+<script id="moonlit-archive-puzzle-controller">
+(()=>{
+ const panel=document.getElementById('secretDoorPanel');
+ if(!panel)return;
+ const originalToggle=window.toggleSecretDoor;
+ let unlocked=false,hasSpoken=false;
+ const puzzle=document.getElementById('moonlitPuzzle');
+ const room=document.getElementById('moonlitRoom');
+ const answer=document.getElementById('archiveAnswer');
+ const hint=document.getElementById('archiveHint');
+ function showArchive(){
+  puzzle.hidden=unlocked;room.hidden=!unlocked;
+  if(!unlocked){hint.textContent='A little hint: you can find me on a library shelf.';answer.value='';}
+ }
+ window.toggleSecretDoor=function(force){
+  if(force===false){if(window.speechSynthesis)window.speechSynthesis.cancel();return originalToggle(false);}
+  originalToggle(true);
+  showArchive();
+  if(!unlocked)setTimeout(()=>answer&&answer.focus(),180);
+ };
+ window.solveMoonlitPuzzle=async function(){
+  const value=(answer.value||'').trim().toLowerCase().replace(/[.!?]/g,'');
+  if(!['book','a book','storybook'].includes(value)){
+   hint.textContent='Not quite. Think of something filled with pages and stories. 🌟';
+   answer.setAttribute('aria-invalid','true');return;
+  }
+  if(unlocked)return;
+  unlocked=true;answer.removeAttribute('aria-invalid');
+  puzzle.hidden=true;room.hidden=false;
+  const words='Hello, visitor! I’m Moonfeather, keeper of the Moonlit Archive. You solved the silver lock! These shelves hold forgotten tales, curious secrets, and worlds waiting to be discovered. I have been hoping someone would find this room. Shall we explore together?';
+  document.getElementById('moonfeatherWords').textContent=words;
+  const owl=document.querySelector('.owl-guide');
+  const target=room.querySelector('.archive-room-art');
+  if(owl&&target){
+   const from=owl.getBoundingClientRect(),to=target.getBoundingClientRect();
+   const clone=owl.cloneNode(true);
+   clone.classList.add('moonfeather-flight-clone');
+   clone.removeAttribute('onclick');clone.removeAttribute('aria-expanded');
+   clone.style.left=from.left+'px';clone.style.top=from.top+'px';
+   document.body.appendChild(clone);
+   const dx=to.left+to.width/2-(from.left+from.width/2);
+   const dy=to.top+to.height/2-(from.top+from.height/2);
+   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   try{await clone.animate([
+    {transform:'translate(0,0) scale(1) rotate(0deg)'},
+    {transform:'translate('+dx*.48+'px,'+(dy*.48-75)+'px) scale(.9) rotate(-12deg)'},
+    {transform:'translate('+dx+'px,'+dy+'px) scale(.62) rotate(8deg)'}
+   ],{duration:reduced?1:1450,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'}).finished;}catch(e){}
+   clone.remove();
+  }
+  speakMoonfeather();
+ };
+ window.speakMoonfeather=function(){
+  const text=document.getElementById('moonfeatherWords')?.textContent||'Hello! I’m Moonfeather, keeper of this hidden archive.';
+  if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance)return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='en-US';utterance.rate=.88;utterance.pitch=1.18;utterance.volume=.9;
+  const voices=window.speechSynthesis.getVoices();
+  const voice=voices.find(v=>/^en/i.test(v.lang)&&/female|samantha|aria|jenny|zira/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang));
+  if(voice)utterance.voice=voice;
+  window.speechSynthesis.speak(utterance);
+ };
 })();
 </script>
 </body></html>
