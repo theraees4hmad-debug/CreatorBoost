@@ -415,12 +415,10 @@ body:after{
 <div class="membership-buy">
  <div class="membership-buy-head"><span>✦ MEMBERSHIP WALLET</span><small>CHECKOUT PREVIEW</small></div>
  <h4>Choose a payment route</h4>
- <div class="wallet-methods" role="group" aria-label="Choose a payment route">
-  <button class="wallet-method" type="button" data-wallet-method="Bank" aria-pressed="false"><span class="wallet-symbol">▤</span><b>Bank</b><small>Bank transfer</small></button>
+ <div class="wallet-methods" role="group" aria-label="UPI payment option">
   <button class="wallet-method" type="button" data-wallet-method="UPI" aria-pressed="false"><span class="wallet-symbol">↗</span><b>UPI</b><small>UPI payment</small></button>
-  <button class="wallet-method" type="button" data-wallet-method="Crypto" aria-pressed="false"><span class="wallet-symbol">₿</span><b>Crypto</b><small>Digital assets</small></button>
  </div>
- <p class="wallet-selection" id="wallet-selection" aria-live="polite">Select Bank, UPI, or Crypto to preview your preferred route.</p>
+ <p class="wallet-selection" id="wallet-selection" aria-live="polite">UPI is the only payment option shown.</p>
  <button class="wallet-buy" id="wallet-buy" type="button">Continue</button>
  <p class="wallet-disclaimer">This is a selection preview only. Checkout is not connected, so no money or crypto can be sent and no membership can be purchased here.</p>
 </div><span class="earn-tag">PLANNED · FREE STORIES REMAIN</span></article>
@@ -1297,5 +1295,5 @@ window.toggleSecretDoor=toggleDoorCrack;
 .wallet-method{font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}.wallet-method:hover{transform:translateY(-2px);border-color:#e3c47e}.wallet-method[aria-pressed="true"]{border:2px solid #e3c47e;background:#405d3c;box-shadow:0 0 0 2px #e3c47e33}.wallet-selection{min-height:34px;margin:10px 0 0!important;color:#e8d7a9!important;font-size:12px!important;line-height:1.45!important}.wallet-buy{cursor:pointer;opacity:1}.wallet-buy:hover{background:#596a48}.wallet-buy:focus-visible,.wallet-method:focus-visible{outline:2px solid #f0d58f;outline-offset:3px}
 </style><script>
 document.querySelectorAll('[data-wallet-method]').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('[data-wallet-method]').forEach(function(item){item.setAttribute('aria-pressed','false')});button.setAttribute('aria-pressed','true');var note=document.getElementById('wallet-selection');if(note)note.textContent=button.dataset.walletMethod+' selected. Checkout is not connected yet.';});});
-var walletBuy=document.getElementById('wallet-buy');if(walletBuy){walletBuy.addEventListener('click',function(){var selected=document.querySelector('[data-wallet-method][aria-pressed="true"]');var note=document.getElementById('wallet-selection');if(note)note.textContent=selected?'Your '+selected.dataset.walletMethod+' choice is saved for this preview only. Real checkout is not available yet.':'Please choose Bank, UPI, or Crypto first. No payment will be taken.';});}
+var walletBuy=document.getElementById('wallet-buy');if(walletBuy){walletBuy.addEventListener('click',function(){var selected=document.querySelector('[data-wallet-method][aria-pressed="true"]');var note=document.getElementById('wallet-selection');if(note)note.textContent=selected?'Your '+selected.dataset.walletMethod+' choice is saved for this preview only. Real checkout is not available yet.':'Please select UPI first. No payment will be taken.';});}
 </script></body></html>
