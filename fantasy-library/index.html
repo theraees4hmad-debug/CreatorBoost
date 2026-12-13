@@ -177,6 +177,130 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
  .chapter-row{font-size:18px!important}
 }
 </style>
+
+<style id="responsive-screen-fix">
+/* Responsive layout: phones, tablets, laptops and wide desktop screens */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-padding-top:100px}
+body{width:100%;min-width:0;overflow-x:hidden}
+img,svg,video,iframe{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn,.cta{min-height:44px;touch-action:manipulation}
+.top{width:100%;gap:clamp(10px,2vw,24px);padding-inline:clamp(14px,4vw,64px)}
+nav{min-width:0}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,54px);padding-inline:clamp(20px,6vw,100px)}
+.hero>div,.section,.page,.reader,.card{min-width:0}
+.section{padding-inline:clamp(18px,6vw,100px)}
+.searchbar{padding-inline:clamp(18px,6vw,100px)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.collections{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{overflow-wrap:anywhere}
+.cover{width:100%;min-width:0}
+.reader{width:100%;max-width:850px;margin-inline:auto;overflow-wrap:anywhere}
+.chapter{width:100%;overflow-wrap:anywhere;word-break:normal}
+.chapter-row{width:100%;min-width:0}
+#reader button{max-width:100%;white-space:normal}
+#reader [style*="display:flex"]{min-width:0}
+#reader [style*="display:flex"] button{flex:1 1 auto}
+footer{gap:12px}
+@media (min-width:1500px){
+ .hero{padding-inline:max(8vw,120px);min-height:650px}
+ .section,.searchbar{padding-inline:max(8vw,120px)}
+ .cards{gap:30px}
+ .card{padding:20px}
+ .reader{max-width:900px}
+}
+@media (max-width:1050px){
+ .top{padding-inline:22px}
+ nav{gap:15px}
+ .hero{padding-inline:5%;gap:18px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .collections{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:800px){
+ html{scroll-padding-top:130px}
+ .top{position:sticky;top:0;display:flex;flex-wrap:wrap;align-items:center;padding:12px 16px;gap:10px}
+ .brand{flex:1 1 auto;min-width:140px}
+ .top>.cta{flex:0 0 auto;padding:10px 12px;font-size:10px}
+ nav{order:3;display:flex;flex:1 0 100%;width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;gap:20px;padding:8px 0 5px;scrollbar-width:thin;white-space:nowrap}
+ nav a{flex:0 0 auto;padding:5px 0}
+ .hero{grid-template-columns:minmax(0,1fr);padding:42px 7% 22px;min-height:0}
+ .hero>div:first-child{max-width:720px}
+ .tree-scene{width:100%;max-width:520px;margin:0 auto}
+ .searchbar{display:flex;flex-wrap:wrap;align-items:stretch;padding:28px 7%;gap:14px}
+ .searchbar>div,.searchbar input{width:100%;max-width:none}
+ .searchbar input{margin:0}
+ .section{padding:38px 7%}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .collections{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page{padding:42px 7%}
+ .reader{padding:22px 16px}
+ .chapter{font-size:20px;line-height:1.8}
+ .filters{flex-wrap:wrap}
+ .filters>*{min-width:0;max-width:100%}
+}
+@media (max-width:560px){
+ html{scroll-padding-top:145px}
+ body{font-size:19px}
+ .top{padding:10px 12px}
+ .brand{font-size:11px}
+ .brand i{font-size:23px;margin-right:6px}
+ .top>.cta{font-size:9px;letter-spacing:.02em;padding:9px 10px}
+ nav{gap:17px}
+ nav a{font-size:10px}
+ .hero{padding:34px 6% 16px}
+ .hero h1{font-size:clamp(34px,10vw,46px);overflow-wrap:anywhere}
+ .lead{font-size:21px}
+ .tree-scene{height:300px}
+ .tree-canopy{height:235px}
+ .trunk{height:225px;width:165px}
+ .tree-door{height:140px;width:112px}
+ .window{top:78px}
+ .lantern{top:120px}
+ .searchbar h2,.section h2{font-size:25px}
+ .section{padding:32px 6%}
+ .head{margin-bottom:18px}
+ .head .tag{display:block;margin-top:10px}
+ .cards{grid-template-columns:minmax(0,1fr);gap:16px}
+ .card{padding:13px}
+ .cover{height:205px;min-height:190px}
+ .collections{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .collections a{padding:15px 10px;font-size:21px;overflow-wrap:anywhere}
+ .quote{padding:32px 7%}
+ .quote p{font-size:23px}
+ .page{padding:32px 6%}
+ .reader{padding:18px 13px}
+ .reader h2{font-size:26px;overflow-wrap:anywhere}
+ .chapter{font-size:19px;line-height:1.78}
+ .chapter p:first-child:first-letter{font-size:54px}
+ .chapter-row{font-size:17px!important;padding:12px!important}
+ #reader [style*="display:flex"]{gap:8px!important}
+ #reader [style*="display:flex"] button{flex:1 1 28%;padding:10px 8px;font-size:10px}
+ .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+ .filters input,.filters select{width:100%}
+ footer{padding:24px 6%;display:grid;grid-template-columns:1fr;gap:8px}
+}
+@media (max-width:360px){
+ .top>.cta{max-width:112px;white-space:normal;line-height:1.25;text-align:center}
+ .brand{min-width:120px}
+ .collections{grid-template-columns:minmax(0,1fr)}
+ .hero h1{font-size:33px}
+ .tree-scene{transform:scale(.94);transform-origin:top center;margin-bottom:-12px}
+ .chapter{font-size:18px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:950px){
+ .top{position:relative}
+ .hero{grid-template-columns:1fr 1fr;padding-top:24px;padding-bottom:12px}
+ .tree-scene{height:240px}
+ .trunk{height:210px}
+ .tree-door{height:125px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
 </head><body>
 <header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
 <main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><div class="tree-door"></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div></div></section>
