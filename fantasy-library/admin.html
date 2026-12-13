@@ -29,6 +29,37 @@ footer{padding:22px;text-align:center;color:#9eae9c;font-size:12px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#21382a,#17271e)}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font:30px Georgia,serif;color:var(--gold);margin:7px 0 2px}.metric small{color:#aebca9;font-size:11px}
 .analytics-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}.panel{border:1px solid var(--line);border-radius:14px;background:#17271e;padding:18px;min-width:0}.panel h3{font:20px Georgia,serif;color:var(--gold);margin:0 0 4px}.panel p{color:var(--muted);font-size:12px;margin:0}.chart-empty{height:175px;margin-top:15px;border-radius:10px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 42px,#49634b55 43px,#49634b55 44px);display:flex;align-items:center;justify-content:center;text-align:center;color:#b9c6b4;font-size:13px;padding:15px}.source-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #49634b66;color:var(--muted);font-size:13px}.source-row:last-child{border:0}.pending{color:var(--gold);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:760px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}}@media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric{padding:12px}.metric strong{font-size:25px}}
+
+/* Analytics dashboard refresh */
+.analytics{margin:26px 0 34px;padding:22px;border:1px solid #526d4e;border-radius:20px;background:linear-gradient(145deg,#172b20f5,#101e17f5);box-shadow:0 18px 45px #0003}
+.analytics-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.analytics-head h2{font:clamp(25px,4vw,31px) Georgia,serif;color:var(--gold);margin:5px 0}
+.analytics-head .sub{font-size:13px}
+.analytics-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.range{border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--muted);background:#1b3023;font:inherit;font-size:12px}
+.live-state{display:inline-flex;align-items:center;gap:7px;border:1px solid #826d43;border-radius:999px;padding:7px 10px;color:#ead7a9;background:#3a321f88;font-size:11px;font-weight:700;letter-spacing:.06em}
+.live-state i{width:7px;height:7px;border-radius:50%;background:#d9b86e;display:inline-block}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric{position:relative;overflow:hidden;padding:17px;border:1px solid #52694c;border-radius:15px;background:linear-gradient(145deg,#263f2c,#182c20)}
+.metric:after{content:"";position:absolute;width:76px;height:76px;border:1px solid #e2c47a20;border-radius:50%;right:-28px;top:-31px}
+.metric span{display:flex;align-items:center;gap:7px;color:#c4d0bd;font-size:12px}
+.metric strong{display:block;font:34px Georgia,serif;color:var(--gold);margin:10px 0 3px}
+.metric small{color:#aebca9;font-size:11px}
+.analytics-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:13px;margin-top:13px}
+.panel{border:1px solid #49634b;border-radius:15px;background:#14251c;padding:18px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.panel h3{font:20px Georgia,serif;color:var(--gold);margin:0 0 4px}
+.panel p{color:var(--muted);font-size:12px;margin:0}
+.chart-empty{height:180px;margin-top:12px;border:1px dashed #607451;border-radius:12px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#49634b44 44px,#49634b44 45px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#d8d5bd;font-size:13px;padding:15px;gap:7px}
+.chart-empty .chart-icon{font-size:26px;opacity:.8}
+.pending{color:var(--gold);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.source-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #49634b66;color:#c5cfbd;font-size:13px}
+.source-row:last-child{border:0}
+.source-row b{color:var(--gold);font-weight:600}
+.analytics-foot{display:flex;align-items:flex-start;gap:10px;margin-top:13px;padding:12px 14px;border-radius:12px;background:#26352288;color:#c9d1bd;font-size:12px}
+.analytics-foot b{color:#ecd59d}
+@media(max-width:760px){.analytics{padding:16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}}
+@media(max-width:390px){.metric{padding:13px}.metric strong{font-size:27px}.analytics-head{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -38,18 +69,35 @@ footer{padding:22px;text-align:center;color:#9eae9c;font-size:12px}
 <h1>The Library Console</h1>
 <p class="sub">A home for managing stories, chapters and reader-facing library content.</p>
 
-<section class="analytics" aria-label="Library analytics">
- <div class="analytics-head"><div><div class="eyebrow">Reader insights</div><h2>Analytics overview</h2><p class="sub">Live readership reporting will appear when the library analytics source is connected.</p></div><span class="range">Last 30 days ▾</span></div>
+<section class="analytics" aria-label="Library analytics dashboard">
+ <div class="analytics-head">
+  <div><div class="eyebrow">Reader intelligence</div><h2>Live analytics</h2><p class="sub">A clear view of activity across your story library.</p></div>
+  <div class="analytics-tools"><span class="live-state"><i></i> TRACKING NOT CONNECTED</span><span class="range">Last 30 days</span></div>
+ </div>
  <div class="metrics">
-  <div class="metric"><span>Page views</span><strong>—</strong><small>Awaiting data connection</small></div>
-  <div class="metric"><span>Unique readers</span><strong>—</strong><small>Awaiting data connection</small></div>
-  <div class="metric"><span>Book opens</span><strong>—</strong><small>Awaiting data connection</small></div>
-  <div class="metric"><span>Chapters read</span><strong>—</strong><small>Awaiting data connection</small></div>
+  <div class="metric"><span>◉ &nbsp;Page views</span><strong>—</strong><small>Waiting for tracking data</small></div>
+  <div class="metric"><span>♙ &nbsp;Unique readers</span><strong>—</strong><small>Waiting for tracking data</small></div>
+  <div class="metric"><span>▣ &nbsp;Book opens</span><strong>—</strong><small>Waiting for tracking data</small></div>
+  <div class="metric"><span>▤ &nbsp;Chapters read</span><strong>—</strong><small>Waiting for tracking data</small></div>
  </div>
  <div class="analytics-grid">
-  <div class="panel"><h3>Traffic over time</h3><p>Daily visits and reader activity</p><div class="chart-empty">Analytics connection required<br><span class="pending">No fabricated sample data</span></div></div>
-  <div class="panel"><h3>Top traffic sources</h3><p>Where readers discover the library</p><div class="source-row"><span>Direct visits</span><b>—</b></div><div class="source-row"><span>Search engines</span><b>—</b></div><div class="source-row"><span>Social media</span><b>—</b></div><div class="source-row"><span>Other websites</span><b>—</b></div></div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>Reader activity</h3><p>Visits and reading activity over time</p></div><span class="pending">Awaiting data</span></div>
+   <div class="chart-empty"><span class="chart-icon">⌁</span><b>Activity chart will appear here</b><span>Connect a tracking source to see real visits and trends.</span></div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>Discovery sources</h3><p>How readers find your library</p></div></div>
+   <div class="source-row"><span>Direct visits</span><b>—</b></div>
+   <div class="source-row"><span>Search engines</span><b>—</b></div>
+   <div class="source-row"><span>Social media</span><b>—</b></div>
+   <div class="source-row"><span>External links</span><b>—</b></div>
+  </div>
  </div>
+ <div class="analytics-grid">
+  <div class="panel"><h3>Popular stories</h3><p>Most-read titles will be ranked here using real reading data.</p><div class="chart-empty" style="height:105px"><b>No story ranking yet</b><span>Reader events have not been connected.</span></div></div>
+  <div class="panel"><h3>Live activity</h3><p>Recent reader events as they happen.</p><div class="chart-empty" style="height:105px"><b>Waiting for first event</b><span>No live activity is being reported.</span></div></div>
+ </div>
+ <div class="analytics-foot"><span>ⓘ</span><div><b>Data connection needed.</b> This dashboard layout is ready, but it does not yet receive live visitor events. Metrics remain blank rather than showing invented numbers.</div></div>
 </section>\n<div class="status"><span class="dot"></span><div><strong>Secure connection required</strong><p>This is the admin console preview. The separate library database and administrator authentication are not connected yet. No sign-in or content changes are enabled until that secure connection is configured.</p></div></div>
 <div class="grid">
 <article class="card"><div class="ico">📚</div><h2>Stories & books</h2><p>Prepare to create, edit, organize and publish story listings.</p></article>
