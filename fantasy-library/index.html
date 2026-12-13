@@ -397,4 +397,34 @@ function showBookChapters(){const t=tales.find(x=>x.id===activeBook);const root=
 function readStory(id){const t=tales.find(x=>x.id===id);document.getElementById('reading').classList.remove('hidden');activeBook=id;if(t.chapters){showBookChapters()}else{const root=document.getElementById('reader');root.innerHTML='<p class="eyebrow">THE READING ROOM · '+t.genre.toUpperCase()+'</p><h2>'+t.title+'</h2><p class="tag">'+t.chapter+'</p><article class="chapter">'+t.body.map(p=>'<p>'+p+'</p>').join('')+'</article><a class="link" href="#stories">← Return to catalogue</a>'}document.getElementById('reading').scrollIntoView({behavior:'smooth'})}
 function openWhisperChapter(n){const t=tales.find(x=>x.id===activeBook);activeChapter=Math.max(0,Math.min(t.chapters.length-1,Number(n)));const c=t.chapters[activeChapter];const root=document.getElementById('reader');root.innerHTML='<p class="eyebrow">THE SECRET OF THE WHISPERING WOODS</p><h2>'+t.title+'</h2><p class="tag">CHAPTER '+(activeChapter+1)+' OF 100</p><h3 style="font:25px Cinzel;color:#e0c782">'+c[0]+'</h3><article class="chapter"><p>'+c[1]+'</p></article><div style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:28px"><button class="btn" '+(activeChapter===0?'disabled':'')+' onclick="openWhisperChapter('+(activeChapter-1)+')">← Previous</button><button class="btn" onclick="showBookChapters()">Chapter list</button><button class="btn" '+(activeChapter===99?'disabled':'')+' onclick="openWhisperChapter('+(activeChapter+1)+')">Next →</button></div><p style="margin-top:25px"><a class="link" href="#stories">← Back to library shelves</a></p>';localStorage.setItem('wwl_book_chapter',String(activeChapter));document.getElementById('reader').scrollIntoView({behavior:'smooth'})}
 document.getElementById('search').addEventListener('input',render);document.querySelectorAll('[data-genre]').forEach(a=>a.addEventListener('click',()=>{genre=a.dataset.genre;render()}));render();renderSaved();
-</script></body></html>
+</script>
+<style id="animated-owl-guide">
+@keyframes owlBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(2deg)}}
+@keyframes owlWing{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(-24deg)}94%{transform:rotate(8deg)}}
+@keyframes owlBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+@keyframes owlGlow{0%,100%{filter:drop-shadow(0 4px 8px #0008)}50%{filter:drop-shadow(0 0 16px #f6d68a)}}
+.owl-guide{position:fixed;right:20px;bottom:18px;z-index:20;width:104px;height:120px;border:0;background:transparent;cursor:pointer;padding:0;animation:owlBob 3.8s ease-in-out infinite;filter:drop-shadow(0 4px 8px #0008)}
+.owl-guide svg{width:100%;height:100%;overflow:visible}
+.owl-wing{transform-box:fill-box;transform-origin:90% 20%;animation:owlWing 5s ease-in-out infinite}
+.owl-eyes{transform-box:fill-box;transform-origin:center;animation:owlBlink 5.5s infinite}
+.owl-bubble{position:fixed;right:128px;bottom:48px;z-index:21;max-width:230px;padding:12px 16px;border:1px solid #d9b76e;border-radius:14px 14px 3px 14px;background:#172b20;color:#f4e9ce;font:16px/1.4 'IM Fell English',Georgia,serif;box-shadow:0 8px 25px #0008}
+.owl-bubble[hidden]{display:none}
+@media(max-width:480px){.owl-guide{width:78px;height:92px;right:10px;bottom:10px}.owl-bubble{right:88px;bottom:28px;max-width:190px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.owl-guide,.owl-wing,.owl-eyes{animation:none!important}}
+</style>
+<div id="owlBubble" class="owl-bubble" hidden>Hoo-hoo! Welcome, keeper of stories. Tap a book to begin your adventure. ✨</div>
+<button class="owl-guide" type="button" aria-label="Talk to the library owl" aria-expanded="false" onclick="(function(b){b.hidden=!b.hidden;document.querySelector('.owl-guide').setAttribute('aria-expanded',String(!b.hidden))})(document.getElementById('owlBubble'))">
+<svg viewBox="0 0 120 140" role="img" aria-label="A little brown fantasy owl">
+<path d="M22 48 13 8 43 31 77 31 107 8 98 51" fill="#80512f" stroke="#d8b875" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="60" cy="79" rx="43" ry="48" fill="#9b693d" stroke="#e0c782" stroke-width="3"/>
+<path d="M24 78 Q8 88 22 111 Q34 105 37 91 M96 78 Q112 88 98 111 Q86 105 83 91" fill="#70452c" stroke="#d0a65e" stroke-width="2"/>
+<ellipse cx="43" cy="69" rx="19" ry="21" fill="#f0dfb6"/><ellipse cx="77" cy="69" rx="19" ry="21" fill="#f0dfb6"/>
+<g class="owl-eyes"><circle cx="44" cy="70" r="9" fill="#2b2117"/><circle cx="76" cy="70" r="9" fill="#2b2117"/><circle cx="47" cy="66" r="3" fill="#fff4d5"/><circle cx="79" cy="66" r="3" fill="#fff4d5"/></g>
+<path d="m53 88 7 10 8-10z" fill="#e7a84e" stroke="#8a552d" stroke-width="1.5"/>
+<path d="M43 110 Q60 121 77 110" fill="none" stroke="#e0c782" stroke-width="3" stroke-linecap="round"/>
+<path d="M27 44 Q13 57 23 90 Q30 82 35 67 M93 44 Q107 57 97 90 Q90 82 85 67" fill="#b17b47" stroke="#e0c782" stroke-width="2"/>
+<g class="owl-wing"><path d="M94 80 Q119 84 107 110 Q98 117 88 103" fill="#80512f" stroke="#e0c782" stroke-width="2"/></g>
+<path d="M45 124 39 133 M75 124 81 133" stroke="#e7a84e" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</button>
+</body></html>
