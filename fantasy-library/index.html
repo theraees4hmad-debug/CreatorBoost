@@ -621,10 +621,25 @@ document.getElementById('search').addEventListener('input',render);document.quer
 .owl-guide:focus-visible{outline:2px solid #d9f1ff;outline-offset:5px;border-radius:50%}
 @media(max-width:600px){.owl-guide{width:104px;height:104px;right:3%;bottom:10%}.owl-bubble{right:12px;bottom:12px;max-width:195px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.owl-guide,.owl-guide img{animation:none!important}}
+
+.owl-realistic-flight{isolation:isolate;overflow:visible}
+.owl-realistic-flight img{position:relative;z-index:2;border-radius:46% 46% 48% 48%;clip-path:ellipse(49% 49% at 50% 50%);box-shadow:inset 0 0 14px #fff8,0 9px 22px #000b;transform-origin:50% 68%}
+.owl-real-wings{position:absolute;z-index:1;inset:8% -26% 13%;pointer-events:none;perspective:500px}
+.owl-real-wings:before,.owl-real-wings:after{content:"";position:absolute;top:13%;width:58%;height:76%;border-radius:70% 18% 72% 24%;background:repeating-linear-gradient(105deg,transparent 0 7px,#d7d0bd 8px 10px,#f4f0e7 11px 14px,transparent 15px 19px),linear-gradient(145deg,#fffefa 0%,#d7d2c8 48%,#817d75 100%);border:1px solid #bcb6a9;box-shadow:inset 0 0 15px #fff9,0 5px 10px #0007;transform-style:preserve-3d;backface-visibility:hidden}
+.owl-real-wings:before{left:0;transform-origin:92% 82%;clip-path:polygon(100% 42%,86% 25%,67% 8%,57% 28%,43% 2%,36% 29%,19% 14%,24% 43%,0 37%,10% 65%,3% 82%,35% 92%,78% 82%);animation:realOwlLeftWing .62s ease-in-out infinite alternate}
+.owl-real-wings:after{right:0;transform-origin:8% 82%;clip-path:polygon(0 42%,14% 25%,33% 8%,43% 28%,57% 2%,64% 29%,81% 14%,76% 43%,100% 37%,90% 65%,97% 82%,65% 92%,22% 82%);animation:realOwlRightWing .62s ease-in-out infinite alternate}
+@keyframes realOwlLeftWing{from{transform:rotateX(8deg) rotateZ(-16deg) scaleY(.88)}to{transform:rotateX(-34deg) rotateZ(19deg) scaleY(1.06)}}
+@keyframes realOwlRightWing{from{transform:rotateX(8deg) rotateZ(16deg) scaleY(.88)}to{transform:rotateX(-34deg) rotateZ(-19deg) scaleY(1.06)}}
+.owl-realistic-flight:not(.owl-on-journey) img{animation:owlBodyFlight 1.24s ease-in-out infinite}
+@keyframes owlBodyFlight{0%,100%{transform:translateY(1px) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.owl-realistic-flight.owl-on-journey .owl-real-wings:before,.owl-realistic-flight.owl-on-journey .owl-real-wings:after{animation-duration:.38s}
+.owl-realistic-flight.owl-perched .owl-real-wings:before,.owl-realistic-flight.owl-perched .owl-real-wings:after{animation-play-state:paused;transform:rotateX(0) rotateZ(0) scaleY(.72)}
+@media(prefers-reduced-motion:reduce){.owl-real-wings:before,.owl-real-wings:after,.owl-realistic-flight img{animation:none!important}}
 </style>
 <div id="owlBubble" class="owl-bubble" hidden>Hoo-hoo! I am Moonfeather, the guardian of this enchanted library. Shall I lead you to a tale? ✨</div>
-<button class="owl-guide" type="button" aria-label="Send Moonfeather flying to her treehouse home" aria-expanded="false" onclick="sendMoonfeatherHome()">
-<img src="https://images.pexels.com/photos/14497360/pexels-photo-14497360.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="Moonfeather, a lifelike snowy owl perched in a forest" loading="eager" decoding="async">
+<button class="owl-guide owl-realistic-flight" type="button" aria-label="Send Moonfeather flying to her treehouse home" aria-expanded="false" onclick="sendMoonfeatherHome()">
+<span class="owl-real-wings" aria-hidden="true"></span>
+<img src="https://images.pexels.com/photos/14497360/pexels-photo-14497360.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="Moonfeather, a realistic snowy owl" loading="eager" decoding="async">
 </button>
 
 <style id="secret-treehouse-door">
