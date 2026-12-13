@@ -520,37 +520,56 @@ async function sendMoonfeatherHome(){
  if(!owl||!scene||!home)return;
  moonfeatherJourney=true;
  const bubble=document.getElementById('owlBubble');
- bubble.textContent='Back to my little hollow for a moment! Hoo-hoo! ✨';
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const original={position:owl.style.position,left:owl.style.left,top:owl.style.top,right:owl.style.right,bottom:owl.style.bottom,transform:owl.style.transform,animation:owl.style.animation,zIndex:owl.style.zIndex};
+ let outbound=null, inbound=null;
+ bubble.textContent='I’m flying back to my little tree hollow! ✨';
  bubble.hidden=false;
- scene.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
- await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?50:750));
- const start=owl.getBoundingClientRect(),target=home.getBoundingClientRect();
- const dx=target.left+target.width/2-(start.left+start.width/2);
- const dy=target.top+target.height/2-(start.top+start.height/2);
- owl.classList.add('owl-on-journey');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const flightTime=reduced?250:1850,returnTime=reduced?250:1550;
- const flight=owl.animate([
-  {transform:'translate(0px,0px) rotate(0deg) scale(1)'},
-  {transform:`translate(${dx*.48}px,${dy*.42}px) rotate(16deg) scale(.82)`},
-  {transform:`translate(${dx}px,${dy}px) rotate(360deg) scale(.58)`}
- ],{duration:flightTime,easing:'cubic-bezier(.22,.75,.25,1)',fill:'forwards'});
- await flight.finished;
- owl.classList.add('owl-perched');
- bubble.textContent='Home sweet home… I will be back in the air soon. ✨';
- await new Promise(resolve=>setTimeout(resolve,reduced?500:4800));
- owl.classList.remove('owl-perched');
- const returnFlight=owl.animate([
-  {transform:`translate(${dx}px,${dy}px) rotate(360deg) scale(.58)`},
-  {transform:`translate(${dx*.55}px,${dy*.5}px) rotate(185deg) scale(.82)`},
-  {transform:'translate(0px,0px) rotate(0deg) scale(1)'}
- ],{duration:returnTime,easing:'cubic-bezier(.3,.05,.65,1)',fill:'forwards'});
- await returnFlight.finished;
- flight.cancel();returnFlight.cancel();
- owl.classList.remove('owl-on-journey');
- bubble.textContent='I am back! Let us explore the library. Hoo-hoo! ✨';
- setTimeout(()=>{if(!moonfeatherJourney)bubble.hidden=true},2600);
- moonfeatherJourney=false;
+ try{
+  scene.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+  await new Promise(resolve=>setTimeout(resolve,reduced?30:950));
+  // Freeze the owl at its real screen position before measuring the hollow.
+  const start=owl.getBoundingClientRect();
+  const nest=home.getBoundingClientRect();
+  const fromX=start.left,fromY=start.top;
+  const scale=.48;
+  const toX=nest.left+nest.width/2-start.width/2;
+  const toY=nest.top+nest.height/2-start.height/2;
+  owl.classList.add('owl-on-journey');
+  owl.style.position='fixed';owl.style.left=fromX+'px';owl.style.top=fromY+'px';
+  owl.style.right='auto';owl.style.bottom='auto';owl.style.transform='none';
+  owl.style.animation='none';owl.style.zIndex='40';
+  const duration=reduced?1:2100;
+  outbound=owl.animate([
+   {left:fromX+'px',top:fromY+'px',transform:'rotate(0deg) scale(1)'},
+   {left:(fromX+(toX-fromX)*.42)+'px',top:(fromY+(toY-fromY)*.38-34)+'px',transform:'rotate(-10deg) scale(.86)',offset:.42},
+   {left:toX+'px',top:toY+'px',transform:'rotate(8deg) scale('+scale+')'}
+  ],{duration,easing:'cubic-bezier(.18,.72,.22,1)',fill:'forwards'});
+  await outbound.finished;
+  owl.classList.add('owl-perched');
+  bubble.textContent='Home sweet home. A little rest beneath the leaves… 🌙';
+  await new Promise(resolve=>setTimeout(resolve,reduced?100:5200));
+  owl.classList.remove('owl-perched');
+  bubble.textContent='Time to flutter back into the library! ✨';
+  inbound=owl.animate([
+   {left:toX+'px',top:toY+'px',transform:'rotate(8deg) scale('+scale+')'},
+   {left:(fromX+(toX-fromX)*.55)+'px',top:(fromY+(toY-fromY)*.52-28)+'px',transform:'rotate(12deg) scale(.82)',offset:.55},
+   {left:fromX+'px',top:fromY+'px',transform:'rotate(0deg) scale(1)'}
+  ],{duration:reduced?1:1950,easing:'cubic-bezier(.3,.05,.25,1)',fill:'forwards'});
+  await inbound.finished;
+  bubble.textContent='I’m back! Shall we discover a story? Hoo-hoo! ✨';
+ }catch(err){
+  console.warn('Moonfeather flight animation interrupted:',err);
+ }finally{
+  if(outbound)outbound.cancel();
+  if(inbound)inbound.cancel();
+  owl.style.position=original.position;owl.style.left=original.left;owl.style.top=original.top;
+  owl.style.right=original.right;owl.style.bottom=original.bottom;owl.style.transform=original.transform;
+  owl.style.animation=original.animation;owl.style.zIndex=original.zIndex;
+  owl.classList.remove('owl-on-journey','owl-perched');
+  moonfeatherJourney=false;
+  setTimeout(()=>{if(!moonfeatherJourney)bubble.hidden=true},3000);
+ }
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(false)});
 </script>
