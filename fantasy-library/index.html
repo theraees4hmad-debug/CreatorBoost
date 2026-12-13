@@ -736,4 +736,59 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(fal
  const owl=document.querySelector('.owl-guide');
  if(owl)owl.addEventListener('click',()=>{flutter();setTimeout(sparkle,520)});
 })();
-</script>\n</body></html>
+</script>\n<style id="forest-music-style">
+#forestMusicToggle{position:fixed;right:16px;bottom:68px;z-index:99999;border:1px solid #d8c5f4;border-radius:999px;padding:11px 15px;background:#29253e;color:#f7edff;font:700 13px Georgia,serif;box-shadow:0 5px 24px #0007;cursor:pointer;touch-action:manipulation}
+#forestMusicToggle[aria-pressed="true"]{background:#51416d;box-shadow:0 0 0 2px #d8c5f477,0 0 22px #c6a6ff77}
+#forestMusicToggle:focus-visible{outline:3px solid #e5d2ff;outline-offset:3px}
+</style>
+<button id="forestMusicToggle" type="button" aria-pressed="false" aria-label="Start magical background music">♫ Play magical music</button>
+<script id="forest-music-controller">
+(()=> {
+ const button=document.getElementById('forestMusicToggle');
+ if(!button)return;
+ let ctx=null,master=null,playing=false,arpTimer=null,chordTimer=null,step=0,chordIndex=0;
+ const progression=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]];
+ const melody=[72,79,76,83,79,84,76,81,74,79,83,76,72,79,76,71];
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ function pluck(midi,when){
+  if(!playing||!ctx||!master)return;
+  const osc=ctx.createOscillator(),harm=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+  osc.type='sine';osc.frequency.setValueAtTime(hz(midi),when);
+  harm.type='triangle';harm.frequency.setValueAtTime(hz(midi)*2.01,when);
+  filter.type='lowpass';filter.frequency.value=3600;
+  gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(.035,when+.025);gain.gain.exponentialRampToValueAtTime(.0001,when+1.25);
+  osc.connect(filter);harm.connect(filter);filter.connect(gain);gain.connect(master);
+  osc.start(when);harm.start(when);osc.stop(when+1.3);harm.stop(when+1.3);
+ }
+ function padChord(notes){
+  if(!playing||!ctx||!master)return;
+  const now=ctx.currentTime;
+  notes.forEach((m,i)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+   osc.type=i===0?'sine':'triangle';osc.frequency.value=hz(m-12);
+   filter.type='lowpass';filter.frequency.value=850;
+   gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.012,now+2.4);gain.gain.setTargetAtTime(.0001,now+6.2,1.2);
+   osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+10);
+  });
+ }
+ async function start(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){button.textContent='Music unavailable';return}
+  try{
+   if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.72;master.connect(ctx.destination)}
+   await ctx.resume();playing=true;step=0;chordIndex=0;
+   button.setAttribute('aria-pressed','true');button.textContent='♫ Magical music: On';
+   padChord(progression[chordIndex]);
+   arpTimer=setInterval(()=>{if(!playing)return;const now=ctx.currentTime;pluck(melody[step%melody.length],now);if(step%4===2)pluck(melody[(step+5)%melody.length]-12,now+.18);step++},1050);
+   chordTimer=setInterval(()=>{if(!playing)return;chordIndex=(chordIndex+1)%progression.length;padChord(progression[chordIndex])},8000);
+  }catch(e){button.textContent='Tap to play music'}
+ }
+ async function stop(){
+  playing=false;clearInterval(arpTimer);clearInterval(chordTimer);arpTimer=chordTimer=null;
+  if(ctx&&master){const now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(.0001,now,.25);setTimeout(()=>{if(!playing&&ctx&&master){master.gain.gain.value=.72;ctx.suspend()}},1100)}
+  button.setAttribute('aria-pressed','false');button.textContent='♫ Play magical music';
+ }
+ button.addEventListener('click',()=>playing?stop():start());
+})();
+</script>
+</body></html>
