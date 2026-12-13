@@ -301,6 +301,36 @@ footer{gap:12px}
 }
 </style>
 
+
+<style id="living-fantasy-animation">
+/* Gentle motion: a living, enchanted treehouse library */
+@keyframes forestBreath{0%,100%{transform:scale(1) rotate(-.35deg);filter:brightness(1)}50%{transform:scale(1.025) rotate(.45deg);filter:brightness(1.12)}}
+@keyframes lanternGlow{0%,100%{opacity:.78;box-shadow:0 0 15px #ffcf68,0 0 30px #ffcf6855}50%{opacity:1;box-shadow:0 0 24px #ffe39a,0 0 48px #ffcf6899}}
+@keyframes fireflyDrift{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.85}50%{transform:translate3d(22px,-32px,0);opacity:1}85%{opacity:.65}100%{transform:translate3d(-12px,-65px,0);opacity:0}}
+@keyframes starlight{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes bookHover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes softShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.tree-canopy{transform-origin:50% 80%;animation:forestBreath 8s ease-in-out infinite}
+.lantern{animation:lanternGlow 3.2s ease-in-out infinite}
+.hero:after{animation:starlight 4s ease-in-out infinite}
+.art .book{animation:bookHover 6s ease-in-out infinite}
+.arch{transition:filter .5s,transform .5s}
+.art:hover .arch{filter:brightness(1.13);transform:translateY(-4px)}
+body:after{
+ content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.8;
+ background:
+ radial-gradient(circle,#ffe9a3 0 1.5px,transparent 2.5px) 8% 78%/190px 210px,
+ radial-gradient(circle,#c8e6a5 0 1px,transparent 2px) 72% 38%/230px 250px,
+ radial-gradient(circle,#ffe9a3 0 1px,transparent 2px) 92% 86%/270px 230px;
+ animation:fireflyDrift 13s ease-in-out infinite alternate;
+}
+.card .cover{transition:filter .45s,background-size .7s}
+.card:hover .cover{filter:brightness(1.12) saturate(1.12)}
+.cta,.btn,.collections a,.card{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
 </head><body>
 <header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
 <main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><div class="tree-door"></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div></div></section>
