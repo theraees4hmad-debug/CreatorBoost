@@ -24,6 +24,11 @@ h1{font:clamp(30px,5vw,46px)/1.1 Georgia,serif;margin:8px 0 10px}.sub{color:var(
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid #a98e59;color:#f5e8c7;background:#3b4d35;font-weight:650}.btn.secondary{background:transparent;border-color:var(--line);color:var(--muted)}
 footer{padding:22px;text-align:center;color:#9eae9c;font-size:12px}
 @media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}@media(max-width:440px){.grid{grid-template-columns:1fr}header{align-items:flex-start}}
+
+.analytics{margin:24px 0 30px}.analytics-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.analytics-head h2{font:26px Georgia,serif;color:var(--gold);margin:4px 0}.range{border:1px solid var(--line);border-radius:9px;padding:8px 11px;color:var(--muted);background:var(--panel)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#21382a,#17271e)}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font:30px Georgia,serif;color:var(--gold);margin:7px 0 2px}.metric small{color:#aebca9;font-size:11px}
+.analytics-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}.panel{border:1px solid var(--line);border-radius:14px;background:#17271e;padding:18px;min-width:0}.panel h3{font:20px Georgia,serif;color:var(--gold);margin:0 0 4px}.panel p{color:var(--muted);font-size:12px;margin:0}.chart-empty{height:175px;margin-top:15px;border-radius:10px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 42px,#49634b55 43px,#49634b55 44px);display:flex;align-items:center;justify-content:center;text-align:center;color:#b9c6b4;font-size:13px;padding:15px}.source-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #49634b66;color:var(--muted);font-size:13px}.source-row:last-child{border:0}.pending{color:var(--gold);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}}@media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric{padding:12px}.metric strong{font-size:25px}}
 </style>
 </head>
 <body>
@@ -32,7 +37,20 @@ footer{padding:22px;text-align:center;color:#9eae9c;font-size:12px}
 <div class="eyebrow">Private administration · Setup preview</div>
 <h1>The Library Console</h1>
 <p class="sub">A home for managing stories, chapters and reader-facing library content.</p>
-<div class="status"><span class="dot"></span><div><strong>Secure connection required</strong><p>This is the admin console preview. The separate library database and administrator authentication are not connected yet. No sign-in or content changes are enabled until that secure connection is configured.</p></div></div>
+
+<section class="analytics" aria-label="Library analytics">
+ <div class="analytics-head"><div><div class="eyebrow">Reader insights</div><h2>Analytics overview</h2><p class="sub">Live readership reporting will appear when the library analytics source is connected.</p></div><span class="range">Last 30 days ▾</span></div>
+ <div class="metrics">
+  <div class="metric"><span>Page views</span><strong>—</strong><small>Awaiting data connection</small></div>
+  <div class="metric"><span>Unique readers</span><strong>—</strong><small>Awaiting data connection</small></div>
+  <div class="metric"><span>Book opens</span><strong>—</strong><small>Awaiting data connection</small></div>
+  <div class="metric"><span>Chapters read</span><strong>—</strong><small>Awaiting data connection</small></div>
+ </div>
+ <div class="analytics-grid">
+  <div class="panel"><h3>Traffic over time</h3><p>Daily visits and reader activity</p><div class="chart-empty">Analytics connection required<br><span class="pending">No fabricated sample data</span></div></div>
+  <div class="panel"><h3>Top traffic sources</h3><p>Where readers discover the library</p><div class="source-row"><span>Direct visits</span><b>—</b></div><div class="source-row"><span>Search engines</span><b>—</b></div><div class="source-row"><span>Social media</span><b>—</b></div><div class="source-row"><span>Other websites</span><b>—</b></div></div>
+ </div>
+</section>\n<div class="status"><span class="dot"></span><div><strong>Secure connection required</strong><p>This is the admin console preview. The separate library database and administrator authentication are not connected yet. No sign-in or content changes are enabled until that secure connection is configured.</p></div></div>
 <div class="grid">
 <article class="card"><div class="ico">📚</div><h2>Stories & books</h2><p>Prepare to create, edit, organize and publish story listings.</p></article>
 <article class="card"><div class="ico">📝</div><h2>Chapters</h2><p>Prepare chapter drafts, reading order and publication status.</p></article>
