@@ -341,6 +341,43 @@ body:after{
 /* Keep the first screen responsive while lower story cards are off-screen. */
 .cards>.card{content-visibility:auto;contain-intrinsic-size:1px 520px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style><style id="storybook-layout">
+/* Hardcover catalogue */
+.cards{align-items:stretch;gap:clamp(18px,3vw,32px)}
+.book-card{position:relative;padding:18px 18px 20px;border-radius:5px 12px 12px 5px;overflow:visible;transition:transform .35s,box-shadow .35s}
+.book-card:after{content:"";position:absolute;z-index:-1;left:7px;top:10px;bottom:10px;width:12px;border-radius:3px 0 0 3px;background:repeating-linear-gradient(90deg,#c5a66a 0 2px,#60472b 2px 4px);box-shadow:-5px 3px 10px #07150d88}
+.book-cover{height:250px;min-height:250px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden;padding:25px 22px 22px;margin:0 0 18px;border:5px double #d8bd7d;border-radius:3px 9px 9px 3px;box-shadow:inset 9px 0 13px #070e0a88,inset 0 0 35px #07140c99,7px 8px 0 #513a25,12px 13px 22px #07150d99;text-align:center}
+.book-cover:before{content:"";position:absolute;inset:8px;border:1px solid #e7d39a88;pointer-events:none}
+.book-cover:after{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;background:linear-gradient(90deg,#080f0a88,#fff2 35%,transparent);border-right:1px solid #f1d99b66}
+.book-cover strong{position:relative;z-index:1;font:clamp(16px,2vw,21px)/1.5 'Uncial Antiqua',serif;letter-spacing:1px;text-shadow:0 2px 5px #09150d;max-width:100%;overflow-wrap:anywhere}
+.book-cover small{position:relative;z-index:1;font:9px Cinzel;letter-spacing:1.6px;color:#f5e5b8}
+.cover-ornament{position:relative;z-index:1;font-size:17px;color:#f0d18a}
+.cover-ornament.bottom{margin-top:auto}
+.cover-symbol{position:relative;z-index:1;font-size:32px;color:#f2d38c;text-shadow:0 0 20px #f4d88b88}
+.book-cover.one{background:radial-gradient(circle at 50% 35%,#73935d,#31573b 48%,#10271d 100%)}
+.book-cover.two{background:radial-gradient(circle at 50% 35%,#a46d58,#573c38 48%,#201f1c 100%)}
+.book-cover.three{background:radial-gradient(circle at 50% 35%,#c09a57,#73552e 48%,#263824 100%)}
+.featured-book .book-cover{min-height:270px;background-image:linear-gradient(180deg,#08150a20,#08150ad9),url(https://cdn.pixabay.com/photo/2019/08/06/15/50/fantasy-4388628_1280.jpg);background-size:cover;background-position:center}
+.book-card .tag{margin:12px 0 5px}
+.book-card h3{font-size:18px;line-height:1.45}
+.book-card button{margin-top:5px;padding:8px 12px;border:1px solid #8e784c55;border-radius:2px;background:#142d20;color:#f0d28b}
+.book-card button:hover{background:#314c34}
+.featured-book{border-color:#dfc17a;box-shadow:0 0 28px #d5b36b33,0 12px 24px #07170e77}
+@media(max-width:520px){.book-cover{height:225px;min-height:225px;padding:18px 14px}.book-cover strong{font-size:16px}.book-card{padding:13px}.featured-book .book-cover{min-height:240px}}
+/* Open book / parchment reading room */
+#reading{padding:32px 7%;background:radial-gradient(ellipse at center,#2c4a32,#14291e 75%);border-block:1px solid #8c754b}
+#reading .reader{max-width:900px;padding:clamp(22px,5vw,54px);margin:0 auto;background:linear-gradient(90deg,#bca77f 0,#eadbb8 3%,#f1e5c8 50%,#e7d7b4 97%,#a99168 100%);color:#352819;border:1px solid #d9c28e;box-shadow:0 18px 50px #07140dcc,inset 0 0 35px #9d805033;position:relative}
+#reading .reader:before{content:"";position:absolute;inset:13px;border:1px solid #a98a54;pointer-events:none}
+#reading .reader .eyebrow{color:#80643b}
+#reading .reader h2{color:#49351f;text-align:center;font:clamp(25px,4vw,38px) 'Uncial Antiqua',serif}
+#reading .reader h3{color:#75552d!important}
+#reading .reader .tag{color:#87683c}
+#reading .chapter{max-width:720px;margin:24px auto;color:#3e3021;font:clamp(19px,2.5vw,23px)/1.9 'Cormorant Garamond',Georgia,serif}
+#reading .chapter p{margin:0 0 1.2em}
+#reading .chapter p:first-child:first-letter{font:64px 'Uncial Antiqua',serif;color:#916d35;padding:8px 10px 0 0}
+#reading .reader .link{color:#75552d}
+#reading .reader button{box-shadow:0 2px 5px #38271622}
+@media(max-width:600px){#reading{padding:20px 4%}#reading .reader{padding:28px 22px}#reading .reader:before{inset:8px}#reading .chapter{line-height:1.75}}
 </style></head><body>
 <header class="top"><a class="brand" href="#home"><i>✦</i>WHISPERING WOODS<br><b>LIBRARY</b></a><nav><a href="#home">Home</a><a href="#stories">Stories</a><a href="#collections">Collections</a><a href="#authors">Authors</a><a href="#bookmarks">Bookmarks</a></nav><a class="cta" href="#stories">Climb into the treehouse ↗</a></header>
 <main><section id="home" class="hero"><div><p class="eyebrow">✧ HIDDEN IN THE HEART OF THE FOREST ✧</p><h1>A library grown<br>from an <em>ancient tree.</em></h1><p class="lead">Climb the winding stairs, follow the lanterns, and discover a secret world of stories tucked inside the oldest tree in the forest.</p><div class="actions"><a class="btn" href="#stories">Open a story →</a><a class="link" href="#collections">Wander the shelves</a></div><p class="eyebrow" style="margin-top:42px">✦ EVERY BRANCH HOLDS A NEW WORLD.</p></div><div class="tree-scene" role="img" aria-label="A magical treehouse library inside a giant ancient tree"><div class="tree-canopy"></div><div class="trunk"></div><button class="tree-door" type="button" aria-label="Crack the little treehouse door open or closed" aria-expanded="false" onclick="toggleDoorCrack()"><span class="door-knob">✦</span><span class="door-rune">ᚦ</span></button><div class="owl-nook" aria-label="Moonfeather’s empty owl house"><span class="nook-glow"></span></div><div class="window"></div><div class="lantern"></div><div class="vine">❧</div><div class="birds">⌁ ⌁</div><div class="forest-magic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
@@ -497,7 +534,7 @@ const tales=[
 
 ];
 let genre='';const catalog=document.getElementById('catalog');
-function card(t){const isMainBook=t.id==='whispering-woods';return '<article class="card" style="'+(isMainBook?'border:2px solid #e0c782;box-shadow:0 0 28px #d5b36b33;':'')+'"><div class="cover '+t.cover+'" style="'+(isMainBook?'min-height:250px;background-image:linear-gradient(180deg,#08150a20 5%,#08150ad9 100%),url(https://cdn.pixabay.com/photo/2019/08/06/15/50/fantasy-4388628_1280.jpg);background-size:cover;background-position:center;':'')+'">'+(isMainBook?'✧<br>THE SECRET OF<br>THE WHISPERING WOODS<br><small style="font:11px Cinzel">A 100-CHAPTER BOOK</small>':t.title.toUpperCase())+'</div><p class="tag">'+(isMainBook?'FEATURED BOOK · 100 CHAPTERS':t.genre.toUpperCase())+'</p><h3>'+t.title+'</h3><p>'+t.desc+'</p><button onclick="readStory(\''+t.id+'\')">'+(isMainBook?'Open the book →':'Read sample →')+'</button><button onclick="saveStory(\''+t.id+'\')">☆ Save</button></article>'}
+function card(t){const isMainBook=t.id==='whispering-woods';const symbol=({'one':'✧','two':'☾','three':'♜'}[t.cover]||'❧');return '<article class="card book-card '+(isMainBook?'featured-book':'')+'"><div class="cover book-cover '+t.cover+'"><span class="cover-ornament">✦</span><span class="cover-symbol">'+symbol+'</span><strong>'+(isMainBook?'THE SECRET OF THE WHISPERING WOODS':t.title.toUpperCase())+'</strong><small>'+(isMainBook?'A TALE IN 100 CHAPTERS':t.genre.toUpperCase())+'</small><span class="cover-ornament bottom">✦</span></div><p class="tag">'+(isMainBook?'FEATURED BOOK · 100 CHAPTERS':t.genre.toUpperCase())+'</p><h3>'+t.title+'</h3><p>'+t.desc+'</p><button onclick="readStory(\\''+t.id+'\\')">'+(isMainBook?'Open the book →':'Read story →')+'</button><button onclick="saveStory(\\''+t.id+'\\')">☆ Save</button></article>'}
 function render(){const q=document.getElementById('search').value.toLowerCase();catalog.innerHTML=tales.filter(t=>(!genre||t.genre===genre)&&(!q||(t.title+' '+t.desc+' '+t.genre).toLowerCase().includes(q))).sort((a,b)=>(a.id==='whispering-woods'?-1:0)-(b.id==='whispering-woods'?-1:0)).map(card).join('')||'<p>No manuscripts found. Try another search.</p>'}
 function savedIds(){try{return JSON.parse(localStorage.getItem('fantasyLibrarySaved')||'[]')}catch(e){return []}}
 function saveStory(id){let ids=savedIds();if(!ids.includes(id))ids.push(id);localStorage.setItem('fantasyLibrarySaved',JSON.stringify(ids));renderSaved();alert('Saved to your reading room.')}
