@@ -415,13 +415,14 @@ body:after{
 <div class="membership-buy">
  <div class="membership-buy-head"><span>✦ MEMBERSHIP WALLET</span><small>CHECKOUT PREVIEW</small></div>
  <h4>Choose a payment route</h4>
- <div class="wallet-methods">
-  <div class="wallet-method"><span class="wallet-symbol">▤</span><b>Bank</b><small>Bank transfer</small></div>
-  <div class="wallet-method"><span class="wallet-symbol">↗</span><b>UPI</b><small>UPI payment</small></div>
-  <div class="wallet-method"><span class="wallet-symbol">₿</span><b>Crypto</b><small>Digital assets</small></div>
+ <div class="wallet-methods" role="group" aria-label="Choose a payment route">
+  <button class="wallet-method" type="button" data-wallet-method="Bank" aria-pressed="false"><span class="wallet-symbol">▤</span><b>Bank</b><small>Bank transfer</small></button>
+  <button class="wallet-method" type="button" data-wallet-method="UPI" aria-pressed="false"><span class="wallet-symbol">↗</span><b>UPI</b><small>UPI payment</small></button>
+  <button class="wallet-method" type="button" data-wallet-method="Crypto" aria-pressed="false"><span class="wallet-symbol">₿</span><b>Crypto</b><small>Digital assets</small></button>
  </div>
- <button class="wallet-buy" type="button" disabled>Membership checkout coming soon</button>
- <p class="wallet-disclaimer">Payment options are planned only. No wallet balance, bank transfer, UPI, or crypto payment is connected and no payment can be made here.</p>
+ <p class="wallet-selection" id="wallet-selection" aria-live="polite">Select Bank, UPI, or Crypto to preview your preferred route.</p>
+ <button class="wallet-buy" id="wallet-buy" type="button">Continue</button>
+ <p class="wallet-disclaimer">This is a selection preview only. Checkout is not connected, so no money or crypto can be sent and no membership can be purchased here.</p>
 </div><span class="earn-tag">PLANNED · FREE STORIES REMAIN</span></article>
 <article class="earn-card"><span class="earn-icon">📖</span><p class="eyebrow">COLLECTOR'S SHELF</p><h3>Illustrated e-books</h3><p>Turn selected original stories into polished digital editions designed for phones, tablets, and computers.</p><ul class="earn-list"><li>Complete story collections with contents pages</li><li>Illustrated covers and chapter-opening artwork</li><li>Readable typography and comfortable spacing</li><li>Preview pages, file format, and edition details</li></ul><p class="earn-how"><b>How it would work:</b> Show a sample preview, exact contents and file type, one-time price, and delivery details before checkout.</p><span class="earn-tag">IN PREPARATION · NO CHECKOUT YET</span></article>
 <article class="earn-card"><span class="earn-icon">♡</span><p class="eyebrow">A KINDNESS TO THE ARCHIVE</p><h3>Reader contributions</h3><p>Optional support can help pay for original artwork, writing time, hosting, and library improvements.</p><ul class="earn-list"><li>Clearly optional one-time contributions</li><li>Explain what contributions help fund</li><li>No locked story or special treatment in exchange</li><li>Optional thank-you note for supporters</li></ul><p class="earn-how"><b>How it would work:</b> A secure approved payment provider handles contributions; the site never asks visitors to send card or bank details in a message.</p><span class="earn-tag">SUPPORT LINK TO BE ADDED</span></article>
@@ -1292,4 +1293,9 @@ window.toggleSecretDoor=toggleDoorCrack;
 .wallet-symbol{font-size:22px;color:#e3c47e}.wallet-method b{font-size:13px}.wallet-method small{font-size:10px;color:#cbd3b9}
 .wallet-buy{width:100%;margin-top:13px;padding:12px;border:1px solid #8e825e;border-radius:10px;background:#48533d;color:#e4dfc9;font:600 13px inherit;opacity:.85;cursor:not-allowed}
 .wallet-disclaimer{margin:10px 0 0!important;color:#bfc9b2!important;font-size:11px!important;line-height:1.55!important}
-</style></body></html>
+
+.wallet-method{font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}.wallet-method:hover{transform:translateY(-2px);border-color:#e3c47e}.wallet-method[aria-pressed="true"]{border:2px solid #e3c47e;background:#405d3c;box-shadow:0 0 0 2px #e3c47e33}.wallet-selection{min-height:34px;margin:10px 0 0!important;color:#e8d7a9!important;font-size:12px!important;line-height:1.45!important}.wallet-buy{cursor:pointer;opacity:1}.wallet-buy:hover{background:#596a48}.wallet-buy:focus-visible,.wallet-method:focus-visible{outline:2px solid #f0d58f;outline-offset:3px}
+</style><script>
+document.querySelectorAll('[data-wallet-method]').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('[data-wallet-method]').forEach(function(item){item.setAttribute('aria-pressed','false')});button.setAttribute('aria-pressed','true');var note=document.getElementById('wallet-selection');if(note)note.textContent=button.dataset.walletMethod+' selected. Checkout is not connected yet.';});});
+var walletBuy=document.getElementById('wallet-buy');if(walletBuy){walletBuy.addEventListener('click',function(){var selected=document.querySelector('[data-wallet-method][aria-pressed="true"]');var note=document.getElementById('wallet-selection');if(note)note.textContent=selected?'Your '+selected.dataset.walletMethod+' choice is saved for this preview only. Real checkout is not available yet.':'Please choose Bank, UPI, or Crypto first. No payment will be taken.';});}
+</script></body></html>
