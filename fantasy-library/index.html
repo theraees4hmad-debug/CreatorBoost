@@ -1028,4 +1028,18 @@ function sendMoonfeatherChat(event){
 }
 </script>
 
+
+<style id="moonfeather-chatbar-position-fix">
+/* Keep the owl chat clear of the two audio controls at the lower-right corner. */
+#moonfeather-chat{position:fixed!important;left:18px!important;right:auto!important;bottom:18px!important;z-index:100001!important;width:min(390px,calc(100vw - 36px))!important}
+#moonfeather-chat .chat-toggle{position:relative;z-index:1;box-shadow:0 8px 28px #000b,0 0 0 2px #d9bd7c33}
+#moonfeather-chat .chat-panel{position:relative;z-index:1}
+#forestSfxToggle,#forestMusicToggle{z-index:99999!important}
+@media(max-width:600px){
+ #moonfeather-chat{left:10px!important;right:auto!important;bottom:12px!important;width:min(330px,calc(100vw - 20px))!important}
+ #moonfeather-chat .chat-toggle{padding:9px 13px;font-size:12px}
+ #moonfeather-chat .chat-toggle span:first-child{font-size:21px}
+}
+</style>
+
 </body></html>
