@@ -666,35 +666,47 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(fal
 @media(prefers-reduced-motion:reduce){.tree-canopy,.tree-scene .lantern,.tree-scene .window,.forest-magic i,.tree-scene .vine{animation:none!important}.forest-magic i{opacity:.35}}
 </style>
 <style id="forest-sfx-style">
-#forestSfxToggle{position:fixed;right:16px;bottom:16px;z-index:9999;border:1px solid #e8d6a6aa;border-radius:999px;padding:11px 15px;background:rgba(28,39,29,.92);color:#fff4d5;font:600 13px Georgia,serif;box-shadow:0 5px 24px #0005;backdrop-filter:blur(10px);cursor:pointer}
-#forestSfxToggle[aria-pressed="true"]{box-shadow:0 0 0 2px #e8d6a655,0 0 22px #e8d6a655}
+#forestSfxToggle{position:fixed;right:16px;bottom:16px;z-index:99999;border:1px solid #f1d99c;border-radius:999px;padding:12px 17px;background:#263b2c;color:#fff4d5;font:700 14px Georgia,serif;box-shadow:0 5px 25px #0008;cursor:pointer;touch-action:manipulation}
+#forestSfxToggle[aria-pressed="true"]{background:#526c3e;box-shadow:0 0 0 2px #f1d99c88,0 0 24px #f1d99c99}
 #forestSfxToggle:focus-visible{outline:3px solid #f5df9b;outline-offset:3px}
 </style>
-<button id="forestSfxToggle" type="button" aria-pressed="false" aria-label="Turn sound effects on">♫ Sound effects: Off</button>
+<button id="forestSfxToggle" type="button" aria-pressed="false">♫ Enable sound effects</button>
 <script id="forest-sfx-controller">
 (()=> {
  const button=document.getElementById('forestSfxToggle');
  if(!button)return;
  let enabled=false,ctx=null;
- const getCtx=()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();return ctx};
- function tone(freq,duration,type='sine',volume=.035,slide=0){
-  if(!enabled)return;
-  const c=getCtx();if(!c)return;
-  const o=c.createOscillator(),g=c.createGain(),now=c.currentTime;
-  o.type=type;o.frequency.setValueAtTime(freq,now);
-  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,freq+slide),now+duration);
-  g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(volume,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+duration);
-  o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+duration+.04);
+ function getAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  if(!ctx)ctx=new AC();
+  return ctx;
  }
- function chime(){tone(880,.42,'sine',.045,360);setTimeout(()=>tone(1320,.55,'sine',.026,180),90);setTimeout(()=>tone(1760,.35,'sine',.014,-500),190)}
- function flutter(){tone(260,.12,'triangle',.025,210);setTimeout(()=>tone(390,.16,'triangle',.02,-170),105);setTimeout(()=>tone(310,.13,'triangle',.018,100),215)}
- function page(){tone(520,.09,'triangle',.018,-180);setTimeout(()=>tone(760,.12,'sine',.012,-260),70)}
- function wood(){tone(125,.22,'triangle',.05,-48);setTimeout(()=>tone(185,.16,'sine',.025,-75),85)}
- function setEnabled(v){enabled=v;button.setAttribute('aria-pressed',String(v));button.textContent=v?'♫ Sound effects: On':'♫ Sound effects: Off';button.setAttribute('aria-label',v?'Turn sound effects off':'Turn sound effects on');if(v){getCtx();chime()}}
- button.addEventListener('click',()=>setEnabled(!enabled));
+ function tone(freq,duration,type='sine',volume=.12,slide=0){
+  if(!enabled||!ctx||ctx.state!=='running')return;
+  const o=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime;
+  o.type=type;o.frequency.setValueAtTime(freq,now);
+  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(45,freq+slide),now+duration);
+  g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(volume,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+duration+.05);
+ }
+ function chime(){tone(784,.48,'sine',.13,390);setTimeout(()=>tone(1175,.55,'sine',.10,210),110);setTimeout(()=>tone(1568,.38,'sine',.07,-350),230)}
+ function flutter(){tone(240,.16,'triangle',.11,260);setTimeout(()=>tone(420,.18,'triangle',.09,-190),120);setTimeout(()=>tone(300,.16,'triangle',.08,140),250)}
+ function page(){tone(420,.13,'triangle',.09,-140);setTimeout(()=>tone(680,.16,'sine',.07,-230),85)}
+ function wood(){tone(115,.24,'triangle',.14,-45);setTimeout(()=>tone(175,.18,'sine',.09,-65),100)}
+ async function activate(){
+  const c=getAudio();
+  if(!c){button.textContent='Sound not supported';return}
+  try{await c.resume();enabled=true;button.setAttribute('aria-pressed','true');button.textContent='♫ Sound effects: On';chime()}
+  catch(e){button.textContent='Tap to enable sound'}
+ }
+ button.addEventListener('click',async()=>{
+  if(enabled){enabled=false;button.setAttribute('aria-pressed','false');button.textContent='♫ Enable sound effects';return}
+  await activate();
+ });
  window.forestSfx={chime,flutter,page,wood,enabled:()=>enabled};
  const door=window.toggleSecretDoor;
- if(typeof door==='function')window.toggleSecretDoor=function(force){const was=document.querySelector('#secretDoorPanel')?.classList.contains('visible');const result=door(force);const is=document.querySelector('#secretDoorPanel')?.classList.contains('visible');if(is&&!was)wood();else if(!is&&was)tone(210,.18,'triangle',.025,-70);return result};
+ if(typeof door==='function')window.toggleSecretDoor=function(force){const was=document.querySelector('#secretDoorPanel')?.classList.contains('visible');const result=door(force);const is=document.querySelector('#secretDoorPanel')?.classList.contains('visible');if(is&&!was)wood();else if(!is&&was)tone(210,.2,'triangle',.09,-70);return result};
  const read=window.readStory;
  if(typeof read==='function')window.readStory=function(...args){page();return read.apply(this,args)};
  const chapter=window.openWhisperChapter;
