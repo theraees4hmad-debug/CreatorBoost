@@ -1042,4 +1042,26 @@ function sendMoonfeatherChat(event){
 }
 </style>
 
+
+<style id="moonfeather-speech-bubble-clearance">
+/* The original owl speech bubble was underneath the two bottom-right audio buttons. */
+#owlBubble{
+ position:fixed!important;
+ right:18px!important;
+ bottom:126px!important;
+ z-index:100002!important;
+ max-width:min(270px,calc(100vw - 36px))!important;
+ pointer-events:none;
+}
+#owlBubble[hidden]{display:none!important}
+@media(max-width:600px){
+ #owlBubble{
+  right:12px!important;
+  bottom:124px!important;
+  max-width:min(215px,calc(100vw - 24px))!important;
+  font-size:14px!important;
+ }
+}
+</style>
+
 </body></html>
