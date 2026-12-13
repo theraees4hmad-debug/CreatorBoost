@@ -676,42 +676,64 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSecretDoor(fal
  const button=document.getElementById('forestSfxToggle');
  if(!button)return;
  let enabled=false,ctx=null;
- function getAudio(){
+ function audio(){
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return null;
   if(!ctx)ctx=new AC();
   return ctx;
  }
- function tone(freq,duration,type='sine',volume=.12,slide=0){
+ function tone(freq,duration,type='sine',volume=.1,slide=0,delay=0){
   if(!enabled||!ctx||ctx.state!=='running')return;
-  const o=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime;
+  const now=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain(),filter=ctx.createBiquadFilter();
   o.type=type;o.frequency.setValueAtTime(freq,now);
-  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(45,freq+slide),now+duration);
+  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,freq+slide),now+duration);
+  filter.type='lowpass';filter.frequency.value=5200;
   g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(volume,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+duration);
-  o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+duration+.05);
+  o.connect(filter);filter.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+duration+.04);
  }
- function chime(){tone(784,.48,'sine',.13,390);setTimeout(()=>tone(1175,.55,'sine',.10,210),110);setTimeout(()=>tone(1568,.38,'sine',.07,-350),230)}
- function flutter(){tone(240,.16,'triangle',.11,260);setTimeout(()=>tone(420,.18,'triangle',.09,-190),120);setTimeout(()=>tone(300,.16,'triangle',.08,140),250)}
- function page(){tone(420,.13,'triangle',.09,-140);setTimeout(()=>tone(680,.16,'sine',.07,-230),85)}
- function wood(){tone(115,.24,'triangle',.14,-45);setTimeout(()=>tone(175,.18,'sine',.09,-65),100)}
+ function noise(duration,volume=.06,filterFreq=1500,delay=0){
+  if(!enabled||!ctx||ctx.state!=='running')return;
+  const length=Math.max(1,Math.floor(ctx.sampleRate*duration)),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+  const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),now=ctx.currentTime+delay;
+  src.buffer=buffer;filter.type='bandpass';filter.frequency.value=filterFreq;filter.Q.value=.65;
+  gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.07);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(now);src.stop(now+duration+.03);
+ }
+ function sparkle(){[1046,1318,1568,2093].forEach((f,i)=>tone(f,.42,'sine',.065,-f*.12,i*.085));tone(2637,.6,'sine',.035,-900,.34)}
+ function whoosh(){noise(.62,.075,780);tone(190,.48,'sine',.045,520)}
+ function flutter(){noise(.22,.09,950);tone(210,.2,'triangle',.095,240);tone(320,.2,'triangle',.075,-130, .12);noise(.2,.055,1250,.2);tone(430,.25,'sine',.05,180,.25)}
+ function page(){noise(.32,.075,2100);tone(380,.16,'triangle',.07,-120,.04);tone(620,.18,'sine',.045,-240,.15)}
+ function doorOpen(){tone(92,.72,'sawtooth',.075,45);noise(.48,.06,420,.12);tone(196,.55,'triangle',.065,95,.38);sparkle()}
+ function doorClose(){tone(145,.25,'triangle',.085,-80);tone(78,.32,'sine',.09,-25,.08)}
+ function owlHome(){whoosh();setTimeout(()=>flutter(),260);setTimeout(()=>sparkle(),760)}
+ function activateButton(){return enabled}
  async function activate(){
-  const c=getAudio();
-  if(!c){button.textContent='Sound not supported';return}
-  try{await c.resume();enabled=true;button.setAttribute('aria-pressed','true');button.textContent='♫ Sound effects: On';chime()}
+  const c=audio();
+  if(!c){button.textContent='Audio unavailable';return}
+  try{await c.resume();enabled=true;button.setAttribute('aria-pressed','true');button.textContent='♫ Sound effects: On';sparkle()}
   catch(e){button.textContent='Tap to enable sound'}
  }
  button.addEventListener('click',async()=>{
   if(enabled){enabled=false;button.setAttribute('aria-pressed','false');button.textContent='♫ Enable sound effects';return}
   await activate();
  });
- window.forestSfx={chime,flutter,page,wood,enabled:()=>enabled};
- const door=window.toggleSecretDoor;
- if(typeof door==='function')window.toggleSecretDoor=function(force){const was=document.querySelector('#secretDoorPanel')?.classList.contains('visible');const result=door(force);const is=document.querySelector('#secretDoorPanel')?.classList.contains('visible');if(is&&!was)wood();else if(!is&&was)tone(210,.2,'triangle',.09,-70);return result};
- const read=window.readStory;
- if(typeof read==='function')window.readStory=function(...args){page();return read.apply(this,args)};
- const chapter=window.openWhisperChapter;
- if(typeof chapter==='function')window.openWhisperChapter=function(...args){page();return chapter.apply(this,args)};
+ window.forestSfx={sparkle,whoosh,flutter,page,doorOpen,doorClose,owlHome,enabled:activateButton};
+ const originalDoor=window.toggleSecretDoor;
+ if(typeof originalDoor==='function')window.toggleSecretDoor=function(force){
+  const was=document.querySelector('#secretDoorPanel')?.classList.contains('visible');
+  const result=originalDoor(force);
+  const is=document.querySelector('#secretDoorPanel')?.classList.contains('visible');
+  if(is&&!was)doorOpen();else if(!is&&was)doorClose();
+  return result;
+ };
+ const originalRead=window.readStory;
+ if(typeof originalRead==='function')window.readStory=function(...args){page();return originalRead.apply(this,args)};
+ const originalChapter=window.openWhisperChapter;
+ if(typeof originalChapter==='function')window.openWhisperChapter=function(...args){page();return originalChapter.apply(this,args)};
+ const originalHome=window.sendMoonfeatherHome;
+ if(typeof originalHome==='function')window.sendMoonfeatherHome=async function(...args){owlHome();return originalHome.apply(this,args)};
  const owl=document.querySelector('.owl-guide');
- if(owl)owl.addEventListener('click',()=>{flutter();setTimeout(chime,650)});
+ if(owl)owl.addEventListener('click',()=>{flutter();setTimeout(sparkle,520)});
 })();
 </script>\n</body></html>
